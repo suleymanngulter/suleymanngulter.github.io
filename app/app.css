@@ -407,6 +407,10 @@ video {
 }
 
 .sp-btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background: transparent;
   border: 0;
   color: var(--text);

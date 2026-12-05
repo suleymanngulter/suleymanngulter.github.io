@@ -5,10 +5,10 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { jsonLd } from "./site";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -30,17 +30,16 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  // /en ve altı İngilizce, geri kalan her şey Türkçe.
+  const { pathname } = useLocation();
+  const lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "tr";
   return (
-    <html lang="tr">
+    <html lang={lang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <Meta />
         <Links />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
       </head>
       <body>
         {children}

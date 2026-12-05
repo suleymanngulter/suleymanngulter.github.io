@@ -1,7 +1,7 @@
 import type { Config } from "@react-router/dev/config";
 
 export default {
-  // Statik hosting: runtime SSR yok, ana sayfa build'de HTML olarak üretilir (SEO).
+  // Statik hosting: runtime SSR yok, her dil sayfası build'de HTML olarak üretilir (SEO).
   ssr: false,
-  prerender: ["/"],
+  prerender: ["/", "/en"],
 } satisfies Config;

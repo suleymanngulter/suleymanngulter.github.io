@@ -1,0 +1,19 @@
+# Süleyman Gülter
+
+> Software engineer (Bilgisayar Mühendisi) from Türkiye building backend systems with Node.js and .NET, Clean Architecture and microservices, plus RAG/LLM tooling. This site is a one-page portfolio in Turkish and English.
+
+## Pages
+
+- [Portfolio (Türkçe)](https://www.suleymangulter.com/): about, education, experience, skills, projects, contact
+- [Portfolio (English)](https://www.suleymangulter.com/en): the same content in English
+
+## Selected projects
+
+- [AsistanBro](https://github.com/suleymanngulter/asistanbro): privacy-first, local-backend AI coding assistant for VS Code with a universal LLM provider harness
+- [AsistanAPI](https://github.com/suleymanngulter/AsistanAPI)
+- [SATaiLITE](https://github.com/suleymanngulter/SATaiLITE-StartUp): flood-risk detection startup idea, finalist at the Düzce Teknopark Entrepreneurship Marathon
+
+## Contact
+
+- [GitHub](https://github.com/suleymanngulter/)
+- [LinkedIn](https://www.linkedin.com/in/suleymanngulter/)

@@ -466,12 +466,3 @@ export const translations = {
     },
   },
 } as const;
-
-export function getLocaleFromBrowser(): Locale {
-  if (typeof navigator === "undefined") return "tr";
-  const preferred = navigator.language.toLowerCase();
-  if (preferred.startsWith("tr")) return "tr";
-  return "en";
-}
-
-export const LOCALE_STORAGE_KEY = "portfolio-lang";

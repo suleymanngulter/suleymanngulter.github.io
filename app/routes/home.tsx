@@ -1,42 +1,57 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import type { Route } from "./+types/home";
 import {
-  getLocaleFromBrowser,
-  LOCALE_STORAGE_KEY,
   translations,
   formatDateRange,
   type Locale,
 } from "../i18n/translations";
 import {
+  LOCALE_PATH,
   OG_IMAGE,
-  SITE_DESCRIPTION,
+  SEO,
   SITE_NAME,
-  SITE_TITLE,
   SITE_URL,
+  jsonLd,
+  pageUrl,
 } from "../site";
 
-export function meta({}: Route.MetaArgs) {
+/** Bir dilin <head> etiketleri: canonical, hreflang, Open Graph, Twitter, JSON-LD. */
+export function buildMeta(lang: Locale) {
+  const other: Locale = lang === "tr" ? "en" : "tr";
+  const { title, description, ogLocale, ogImageAlt } = SEO[lang];
+  const url = pageUrl(lang);
   return [
-    { title: SITE_TITLE },
-    { name: "description", content: SITE_DESCRIPTION },
-    { name: "robots", content: "index, follow" },
-    { name: "googlebot", content: "index, follow" },
+    { title },
+    { name: "description", content: description },
+    { name: "robots", content: "index, follow, max-image-preview:large" },
     { name: "author", content: SITE_NAME },
-    { tagName: "link", rel: "canonical", href: `${SITE_URL}/` },
+    { tagName: "link", rel: "canonical", href: url },
+    { tagName: "link", rel: "alternate", hrefLang: "tr", href: pageUrl("tr") },
+    { tagName: "link", rel: "alternate", hrefLang: "en", href: pageUrl("en") },
+    { tagName: "link", rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
     { property: "og:site_name", content: SITE_NAME },
-    { property: "og:title", content: SITE_TITLE },
-    { property: "og:description", content: SITE_DESCRIPTION },
-    { property: "og:url", content: `${SITE_URL}/` },
-    { property: "og:type", content: "website" },
-    { property: "og:locale", content: "tr_TR" },
-    { property: "og:locale:alternate", content: "en_US" },
-    { property: "og:image", content: OG_IMAGE },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:url", content: url },
+    { property: "og:type", content: "profile" },
+    { property: "og:locale", content: ogLocale },
+    { property: "og:locale:alternate", content: SEO[other].ogLocale },
+    { property: "og:image", content: OG_IMAGE.url },
+    { property: "og:image:width", content: String(OG_IMAGE.width) },
+    { property: "og:image:height", content: String(OG_IMAGE.height) },
+    { property: "og:image:alt", content: ogImageAlt },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: SITE_TITLE },
-    { name: "twitter:description", content: SITE_DESCRIPTION },
-    { name: "twitter:image", content: OG_IMAGE },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: OG_IMAGE.url },
+    { name: "twitter:image:alt", content: ogImageAlt },
+    { "script:ld+json": jsonLd(lang) },
   ];
+}
+
+export function meta({}: Route.MetaArgs) {
+  return buildMeta("tr");
 }
 
 const navIds = [
@@ -118,27 +133,23 @@ function BrandLogo() {
   );
 }
 
-function LanguageSwitcher({
-  lang,
-  setLanguage,
-}: {
-  lang: Locale;
-  setLanguage: (l: Locale) => void;
-}) {
+function LanguageSwitcher({ lang }: { lang: Locale }) {
   const isEnglish = lang === "en";
-  const switchTo = isEnglish ? "tr" : "en";
+  const switchTo: Locale = isEnglish ? "tr" : "en";
   const title = isEnglish ? "Türkçe'ye geç" : "Switch to English";
 
+  // Gerçek bir bağlantı: tarayıcılar ve arama motorları diğer dil sayfasını görür.
   return (
-    <button
-      type="button"
-      onClick={() => setLanguage(switchTo)}
+    <Link
+      to={LOCALE_PATH[switchTo]}
+      hrefLang={switchTo}
+      lang={switchTo}
       title={title}
       aria-label={title}
       className="sp-btn-text"
     >
       {isEnglish ? "TR" : "EN"}
-    </button>
+    </Link>
   );
 }
 
@@ -178,36 +189,24 @@ function LinkedInIcon({ className }: { className?: string }) {
 }
 
 export default function Home() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [lang, setLang] = useState<Locale>("tr");
+  return <Portfolio lang="tr" />;
+}
+
+/** Portfolyo sayfası. Dil URL'den gelir: "/" Türkçe, "/en" İngilizce. */
+export function Portfolio({ lang }: { lang: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
+  // Eski "?lang=xx" bağlantıları: kendi dil sayfasına kalıcı adres olarak taşı.
   useEffect(() => {
-    const fromUrl = searchParams.get("lang");
-    if (fromUrl === "en" || fromUrl === "tr") {
-      setLang(fromUrl);
-      if (typeof window !== "undefined") localStorage.setItem(LOCALE_STORAGE_KEY, fromUrl);
-    } else if (typeof window !== "undefined") {
-      const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
-      const next = (stored === "en" || stored === "tr" ? stored : getLocaleFromBrowser()) as Locale;
-      setLang(next);
-      setSearchParams({ lang: next }, { replace: true });
+    const legacy = searchParams.get("lang");
+    if ((legacy === "en" || legacy === "tr") && legacy !== lang) {
+      navigate({ pathname: LOCALE_PATH[legacy], hash: window.location.hash }, { replace: true });
+    } else if (legacy) {
+      navigate({ search: "", hash: window.location.hash }, { replace: true });
     }
-  }, [searchParams, setSearchParams]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  function setLanguage(newLang: Locale) {
-    setLang(newLang);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(LOCALE_STORAGE_KEY, newLang);
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", newLang);
-      window.history.replaceState(null, "", url.toString());
-    }
-  }
+  }, [searchParams, lang, navigate]);
 
   const t = translations[lang];
 
@@ -226,7 +225,7 @@ export default function Home() {
             ))}
           </ul>
           <div className="sp-nav-actions">
-            <LanguageSwitcher lang={lang} setLanguage={setLanguage} />
+            <LanguageSwitcher lang={lang} />
             <a href="#iletisim" className="sp-btn sp-btn-primary sp-desktop-cta">
               {t.hero.getInTouch}
             </a>
