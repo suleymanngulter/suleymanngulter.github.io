@@ -59,6 +59,7 @@ const navIds = [
   { href: "#egitim", key: "education" as const },
   { href: "#deneyim", key: "experience" as const },
   { href: "#beceriler", key: "skills" as const },
+  { href: "#acik-kaynak", key: "openSource" as const },
   { href: "#projeler", key: "projects" as const },
   { href: "#iletisim", key: "contact" as const },
 ];
@@ -298,8 +299,8 @@ export function Portfolio({ lang }: { lang: Locale }) {
               <h3 className="sp-h4">{t.contact.location}</h3>
               <p className="sp-body">
                 {lang === "tr"
-                  ? "Düzce Üniversitesi Bilgisayar Mühendisliği. GPA 3.23."
-                  : "Computer Engineering at Düzce University. GPA 3.23."}
+                  ? "Düzce Üniversitesi Bilgisayar Mühendisliği. GNO 3.19."
+                  : "Computer Engineering at Düzce University. GPA 3.19."}
               </p>
             </article>
             <article>
@@ -312,8 +313,8 @@ export function Portfolio({ lang }: { lang: Locale }) {
               <h3 className="sp-h4">Backend</h3>
               <p className="sp-body">
                 {lang === "tr"
-                  ? "Node.js, .NET Core, clean architecture ve mikroservis."
-                  : "Node.js, .NET Core, clean architecture, and microservices."}
+                  ? "Node.js, TypeScript, NestJS, Clean Architecture ve mikroservis."
+                  : "Node.js, TypeScript, NestJS, Clean Architecture and microservices."}
               </p>
             </article>
             <article>
@@ -323,11 +324,11 @@ export function Portfolio({ lang }: { lang: Locale }) {
                   <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                 </svg>
               </span>
-              <h3 className="sp-h4">{lang === "tr" ? "Odak" : "Focus"}</h3>
+              <h3 className="sp-h4">AI & Search</h3>
               <p className="sp-body">
                 {lang === "tr"
-                  ? "Verimlilik, sürdürülebilirlik ve toplumsal fayda."
-                  : "Efficiency, sustainability, and social benefit."}
+                  ? "RAG, embedding, pgvector retrieval ve cross-encoder reranking."
+                  : "RAG, embeddings, pgvector retrieval and cross-encoder reranking."}
               </p>
             </article>
           </div>
@@ -363,7 +364,11 @@ export function Portfolio({ lang }: { lang: Locale }) {
                   ”
                 </p>
                 <h3 className="sp-h4">{exp.title}</h3>
-                <p className="sp-body flex-1">{exp.description}</p>
+                <ul className="sp-body flex flex-1 list-disc flex-col gap-3 pl-5">
+                  {exp.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
                 <p className="mt-8 text-sm text-[var(--text)]">
                   {exp.org}
                   <span className="sp-caption"> · {formatDateRange(lang, exp.dateRange)}</span>
@@ -385,7 +390,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
             {t.skills.categories.map((category) => (
               <div key={category.name} className="sp-card">
                 <h3 className="sp-h4">{category.name}</h3>
-                <ul className="flex flex-col gap-4">
+                <ul className="grid gap-4 sm:grid-cols-2">
                   {category.items.map((skill) => (
                     <li key={skill} className="flex items-start gap-3 text-[var(--text)]">
                       <CheckIcon />
@@ -394,6 +399,34 @@ export function Portfolio({ lang }: { lang: Locale }) {
                   ))}
                 </ul>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="acik-kaynak" className="sp-section sp-container">
+          <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Katkılar" : "Contributions"}</p>
+          <h2 className="sp-h2 text-center">{t.openSource.title}</h2>
+          <div className="sp-grid md:grid-cols-2 lg:grid-cols-3">
+            {t.openSource.items.map((item) => (
+              <article key={item.number} className="sp-card flex flex-col">
+                <span className="sp-badge mb-6">{t.openSource.merged}</span>
+                <h3 className="sp-h4">{item.title}</h3>
+                <p className="sp-caption mb-4">
+                  {item.repo} · {formatDateRange(lang, item.date)}
+                </p>
+                <p className="sp-body flex-1">{item.description}</p>
+                <ul className="mt-8 flex flex-col gap-3">
+                  {item.tech.map((tech) => (
+                    <li key={tech} className="flex items-center gap-3 text-sm text-[var(--text)]">
+                      <CheckIcon />
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+                <a href={item.url} target="_blank" rel="noreferrer" className="sp-btn sp-btn-ghost mt-8 w-full">
+                  {t.openSource.viewPr} #{item.number} →
+                </a>
+              </article>
             ))}
           </div>
         </section>
@@ -420,14 +453,10 @@ export function Portfolio({ lang }: { lang: Locale }) {
                       </li>
                     ))}
                   </ul>
-                  {href ? (
+                  {href && (
                     <a href={href} target="_blank" rel="noreferrer" className={`sp-btn mt-8 w-full ${featured ? "sp-btn-primary" : "sp-btn-ghost"}`}>
                       {t.projects.viewOnGitHub} →
                     </a>
-                  ) : (
-                    <span className={`sp-btn mt-8 w-full ${featured ? "sp-btn-primary" : "sp-btn-ghost"}`}>
-                      {featured ? (lang === "tr" ? "Üretimde" : "In production") : t.projects.live}
-                    </span>
                   )}
                 </article>
               );

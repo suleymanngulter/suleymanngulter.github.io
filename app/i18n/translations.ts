@@ -11,35 +11,36 @@ export const translations = {
       education: "Eğitim",
       experience: "Deneyim",
       skills: "Beceriler",
+      openSource: "Açık Kaynak",
       projects: "Projeler",
       contact: "İletişim",
     },
     hero: {
       hello: "Merhaba, ben",
       tagline:
-        "Software Engineer · Node.js · .NET · Mikroservis · Verimlilik ve sürdürülebilirlik odaklı çözümler üretiyorum.",
+        "Yazılım Mühendisi · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
       viewProjects: "Projeleri Gör",
       getInTouch: "İletişime Geç",
     },
     about: {
       title: "Hakkımda",
-      text: "İnsan hayatına ve topluma fayda sağlamaktan keyif alıyorum. Günümüz dünyasında bunu yapmanın en etkili yolunun Bilgisayar Mühendisi olarak çalışmak olduğuna inanıyorum. İşimi yaparken hayata en verimli yansımayı hedefliyorum. Her proje analizi ve tasarımında, verimlilik, sürdürülebilirlik ve toplumsal faydayı öncelikli hedeflerim olarak ön planda tutarak, en makul maliyetlerle en iyi sonuçları sunmaya çalışıyorum.",
+      text: "Backend geliştirme alanında çalışan yazılım mühendisi. Node.js, TypeScript ve NestJS ile API geliştirme, PostgreSQL ve MySQL ile veri katmanını tasarlama, kuyruk tabanlı asenkron iş akışlarını yönetme. Embedding, pgvector ve reranking ile arama pipeline'ları geliştirme. Servisleri unit ve integration testleriyle doğrulama ve Docker ile yayına alma. Yapay zekâ kodlama araçlarıyla geliştirme; üretilen kodu yayına almadan önce tasarım, test ve davranış açısından inceleme.",
     },
     education: {
       title: "Eğitim",
-      gpa: "GPA",
+      gpa: "GNO",
       items: [
         {
           school: "Düzce Üniversitesi",
           dateRange: educationDates.duzce,
           program: "Bilgisayar Mühendisliği",
-          gpa: "3.23",
+          gpa: "3.19",
           extra: null as string | null,
         },
         {
           school: "Dumlupınar Üniversitesi",
           dateRange: educationDates.dumlupinar,
-          program: "Bilgisayar Mühendisliği İngilizce Hazırlık",
+          program: "Bilgisayar Mühendisliği Hazırlık Sınıfı",
           gpa: "3.01",
           extra: "Pearson B1 İngilizce Sertifikası",
         },
@@ -57,52 +58,67 @@ export const translations = {
       projectLink: "Proje linki",
       items: [
         {
-          title: "Software Engineer",
+          title: "Yazılım Mühendisi",
           dateRange: experienceDates.yukatech,
           org: "Yukatech Bilişim A.Ş.",
-          description:
-            "Software Engineer olarak çalıştım. Node.js ile Backend, Clean Architecture ve Mikroservis Mimarisi alanlarında çeşitli projeler geliştirdim.",
+          highlights: [
+            "Node.js, TypeScript ve NestJS ile REST API geliştirme; servisleri Clean Architecture ile yapılandırma.",
+            "BullMQ ve pg-boss ile asenkron iş akışlarını yönetme; caching ve rate limiting için Redis kullanma.",
+            "PostgreSQL ve MySQL ile veri modelleme; TypeORM ve Prisma ile veri erişimi; JWT ve rol kontrolleriyle yetkilendirme.",
+            "Python FastAPI servisleriyle embedding (BGE-M3), pgvector retrieval ve cross-encoder reranking tabanlı arama pipeline'ı geliştirme; LLM observability için Langfuse ve OpenTelemetry kullanma.",
+            "GitLab CI'da unit ve integration testleri, lint ve güvenlik taramaları; servisleri Docker Compose ile çalıştırma.",
+          ],
           link: null as string | null,
         },
         {
-          title: "Entrepreneurship Marathon",
+          title: "Girişimci — SATaiLITE",
           dateRange: experienceDates.satailite,
-          org: "Düzce Teknopark",
-          description:
-            "SATaiLITE sel riski tespit sistemi fikriyle finalist ekipler arasında yer aldım. Girişimcilik, iş fikri geliştirme, iş modelleri ve hedef kitle belirleme konularında deneyim kazandım.",
-          link: "https://github.com/suleymanngulter/SATaiLITE-StartUp",
+          org: "Girişimcilik Maratonu, Düzce Teknopark",
+          highlights: [
+            "Uydu görüntüleri, geçmiş sel kayıtları ve meteorolojik verileri birleştiren yapay zekâ destekli bir sel riski tespit konsepti geliştirdik; Düzce Teknopark'ta finalist olduk.",
+            "Su/yüzey analizi için NDWI ve SAR verilerine dayalı teknik yaklaşımı tasarladım; segmentasyon ve değişim tespiti için CNN, LSTM ve ResNet modelleri planlandı.",
+          ],
+          link: "https://github.com/suleymanngulter/SATaiLITE-StartUp" as string | null,
         },
         {
-          title: "GDG On Campus Düzce Üniversitesi Hackathon Koordinatörü",
+          title: "Hackathon Koordinatörü",
           dateRange: experienceDates.gdg,
-          org: "Düzce Üniversitesi",
-          description:
-            "Hackathon Koordinatörü olarak mülakat stratejilerini yeniden yapılandırdım; teknik yeterliliğin ötesinde uyum ve öğrenmeye açıklık kapasitesi yüksek bir ekip kurdum. Çözüm odaklı bakış açısı ve açık fikirlilik kültürü oluşturarak krizleri verimli yönetebilen dinamik bir ortam yarattım.",
+          org: "GDG On Campus Düzce Üniversitesi",
+          highlights: [
+            "Ekip kurulumu ve koordinasyonundan sorumluydum; mülakatları öğrenme becerisi, iş birliği ve teknik yetkinliği ölçecek şekilde yeniden düzenledim.",
+            "Hackathon operasyonunu planladım, görev dağılımını yaptım; etkinlik yürütme ve kriz yönetiminde görev aldım.",
+          ],
           link: null as string | null,
         },
         {
-          title: "Backend Developer Stajyer",
+          title: "Backend Geliştirici Stajyeri",
           dateRange: experienceDates.tersan,
           org: "Tersan Tersanesi",
-          description:
-            "ERP Programlama alanında çalıştım. .NET Core Web API, Mikroservis Mimarisi ve DevOps süreçleri ile Backend geliştirme deneyimi kazandım.",
+          highlights: [
+            "ERP servisleri üzerinde .NET Core ile backend geliştirme yaptım; REST API'ler ve SOAP entegrasyonlarıyla çalıştım.",
+            "Katmanlı mimari ve Entity Framework ile veri erişimi, Docker ile containerization üzerinde çalıştım.",
+          ],
           link: null as string | null,
         },
         {
-          title: "Entrepreneurship Marathon",
-          dateRange: experienceDates.tarlabot,
-          org: "Düzce Teknopark",
-          description:
-            "TarlaBot insansız tarım aracı projesiyle finalist ekipler arasında yer aldım. Fikir geliştirme ve ekip çalışması konularında önemli deneyim kazandım.",
-          link: "https://github.com/suleymanngulter/TarlaBotStartUp",
-        },
-        {
-          title: "Mobile Developer Stajyer",
+          title: "Mobil Geliştirici Stajyeri",
           dateRange: experienceDates.tba,
-          org: "TBA Academy",
-          description:
-            "Flutter ile mobil uygulama geliştirme alanında staj yaptım ve kütüphane otomasyonu uygulaması geliştirdim.",
+          org: "TBA Akademi",
+          highlights: [
+            "Flutter ve Dart ile platformlar arası bir kütüphane otomasyonu uygulaması geliştirdim.",
+            "Kitap listeleme, arama ve yönetim ekranlarını yeniden kullanılabilir widget'larla geliştirdim.",
+          ],
           link: null as string | null,
+        },
+        {
+          title: "Girişimci — TarlaBot",
+          dateRange: experienceDates.tarlabot,
+          org: "Girişimcilik Maratonu, Düzce Teknopark",
+          highlights: [
+            "Finalist olan insansız tarım aracı girişiminde sistem konseptini ve mobil arayüz prototipini tasarladım.",
+            "Gereksinim analizi, ürün konumlandırma, iş modeli ve jüri sunumunda görev aldım.",
+          ],
+          link: "https://github.com/suleymanngulter/TarlaBotStartUp" as string | null,
         },
       ],
     },
@@ -112,54 +128,159 @@ export const translations = {
         {
           name: "Backend",
           items: [
-            ".NET Core",
             "Node.js",
-            "Entity Framework",
-            "Multitier Architecture",
+            "TypeScript",
+            "NestJS",
+            "Express.js",
+            "Go",
+            "C#",
+            "ASP.NET Core",
+            "Python",
+            "FastAPI",
+            "Rust",
+            "REST APIs",
+            "Clean Architecture",
             "Microservices",
           ],
         },
         {
-          name: "Veritabanı",
-          items: ["MSSQL", "MySQL", "MongoDB", "PostgreSQL"],
-        },
-        {
-          name: "AI & ML",
-          items: ["RAG", "LLM Fine-tuning", "Similarity Metrics"],
-        },
-        {
-          name: "Mobil",
-          items: ["Flutter", "React-Native"],
-        },
-        {
-          name: "Soft Skills",
+          name: "Data",
           items: [
-            "Management",
-            "Organization",
-            "Innovative Thinking",
-            "Teamwork",
+            "PostgreSQL",
+            "pgvector",
+            "MySQL",
+            "MongoDB",
+            "Redis",
+            "TimescaleDB",
+            "Prisma",
+            "TypeORM",
+            "Entity Framework Core",
+            "SQLAlchemy",
+            "S3",
+            "Apache DataFusion",
+            "Polars",
+            "Parquet",
           ],
+        },
+        {
+          name: "AI & Search",
+          items: [
+            "RAG",
+            "Embeddings (BGE-M3)",
+            "Cross-encoder Reranking",
+            "Ollama",
+            "Gemini",
+            "ChromaDB",
+            "Langfuse",
+            "OpenTelemetry",
+            "PyTorch",
+            "Transformers",
+          ],
+        },
+        {
+          name: "Messaging & Delivery",
+          items: [
+            "RabbitMQ",
+            "BullMQ",
+            "pg-boss",
+            "Docker",
+            "Docker Compose",
+            "GitLab CI",
+            "Prometheus",
+            "Grafana",
+          ],
+        },
+      ],
+    },
+    openSource: {
+      title: "Açık Kaynak",
+      merged: "Birleştirildi",
+      viewPr: "PR'ı gör",
+      items: [
+        {
+          title: "JSONBench: Apache DataFusion",
+          repo: "ClickHouse/ClickBench",
+          number: 3573,
+          date: { start: { month: 11, year: 2026 } },
+          description:
+            "ClickHouse'un JSON analitik benchmark'ına Apache DataFusion desteği: Bluesky NDJSON verisini Zstd ile sıkıştırılmış Parquet parçalarına yükleyen bir Rust programı.",
+          tech: ["Rust", "Apache DataFusion", "Parquet"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/3573",
+        },
+        {
+          title: "JSONBench: Polars",
+          repo: "ClickHouse/ClickBench",
+          number: 3572,
+          date: { start: { month: 11, year: 2026 } },
+          description:
+            "Aynı benchmark'a Polars desteği: hafif bir Python HTTP sorgu sunucusu ve streaming execution.",
+          tech: ["Python", "Polars"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/3572",
+        },
+        {
+          title: "pg_deltax güncellemesi",
+          repo: "ClickHouse/ClickBench",
+          number: 3649,
+          date: { start: { month: 12, year: 2026 } },
+          description:
+            "pg_deltax PostgreSQL eklentisini sabit bir upstream commit'e güncelleme; x86_64 üzerinde hazır derlenmiş AlmaLinux 9 RPM konteyneriyle çalıştırma.",
+          tech: ["PostgreSQL", "Docker", "RPM"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/3649",
         },
       ],
     },
     projects: {
       title: "Projeler",
-      live: "Canlı",
       viewOnGitHub: "GitHub'da gör",
       items: [
         {
-          title: "Kumsal Restaurant",
+          title: "Kumsal Restoran — Mikroservis Web Uygulaması",
           description:
-            "Clean Architecture ile geliştirilmiş mikroservis restoran sistemi. TypeScript (Node) servisleri, Go newsletter servisi, RabbitMQ, PostgreSQL, Docker Compose, JWT ve CQRS katalog.",
-          tech: ["TypeScript", "Go", "Microservices", "PostgreSQL", "RabbitMQ", "Docker"],
+            "Express.js ve TypeScript ile API gateway, auth, restaurant, order ve kitchen servisleri; Go ile newsletter servisi. Servisler arası event'ler için RabbitMQ ve transactional outbox, her servis için ayrı PostgreSQL veritabanı, katalog için CQRS; Prometheus ve Grafana ile monitoring.",
+          tech: ["TypeScript", "Go", "RabbitMQ", "PostgreSQL", "Redis", "Docker"],
           github: "https://github.com/suleymanngulter/Restoran-Uygulamasi",
         },
         {
-          title: "AsistanBro",
+          title: "NeuroPDF — Yapay Zekâ Destekli PDF Çalışma Alanı",
           description:
-            "Gizlilik odaklı, yerel backend'li VS Code yapay zeka kod asistanı. Kod makinede kalır; Groq, Gemini ve OpenRouter ile kendi anahtarınızı kullanırsınız. Semantik cache, çoklu sağlayıcı ve maliyet takibi.",
-          tech: ["Python", "FastAPI", "VS Code", "Docker"],
+            "Bitirme projesi. Otonom araç yönlendirme, RAG, kalıcı konuşma belleği ve tarayıcı tarafında PDF işlemleri. Sohbet geçmişi için PostgreSQL, arka plan işleri için Redis/Celery, erişim ve üretim için ChromaDB ve Gemini/Ollama.",
+          tech: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "ChromaDB"],
+          github: "https://github.com/BM-NeuroPDF/NeuroPDF",
+        },
+        {
+          title: "AsistanBro — VS Code Yapay Zekâ Kodlama Asistanı",
+          description:
+            "Gizlilik öncelikli, yerel çalışan bir kodlama asistanı; FastAPI destekli bir TypeScript VS Code eklentisi. ChromaDB ile semantic caching, SQLite ile kullanım/maliyet takibi; Groq, Gemini ve OpenRouter arasında circuit breaker ile failover routing.",
+          tech: ["TypeScript", "Python", "FastAPI", "ChromaDB", "Docker"],
           github: "https://github.com/suleymanngulter/asistanbro",
+        },
+        {
+          title: "StudentMarket — Öğrenci Pazaryeri Mobil Uygulaması",
+          description:
+            "React Native/Expo ile geliştirilmiş bir öğrenci pazaryeri. Modüler FastAPI backend, PostgreSQL/Supabase veri katmanı; gerçek zamanlı sohbet için WebSocket ve Redis Pub/Sub, asenkron görevler için Celery.",
+          tech: ["React Native", "FastAPI", "PostgreSQL", "Redis", "Celery"],
+          github: null,
+        },
+        {
+          title: "Bankacılık Uygulaması — Full-Stack Web Uygulaması",
+          description:
+            "Node.js/Express ve TypeScript API, React yönetim paneli ve TypeORM/PostgreSQL veri katmanıyla bankacılık iş akışları. Refresh token saklama ve rate limiting için Redis, JWT ile güvenlik, Docker ile orkestrasyon.",
+          tech: ["Node.js", "TypeScript", "React", "PostgreSQL", "Redis"],
+          github: null,
+        },
+        {
+          title: "Borsa MCP Asistanı — Portföy Takibi için MCP Sunucusu",
+          description:
+            "Portföy araçları sunan bir Python/FastMCP sunucusu. Piyasa verisi için yfinance ve TEFAS, takip listesi ve geçmiş için SQLite, analiz için Gemini; scheduled SMTP/Telegram bildirimleri ve FastAPI REST arayüzü.",
+          tech: ["Python", "FastMCP", "FastAPI", "SQLite", "Gemini"],
+          github: "https://github.com/suleymanngulter/borsa-mcp-asistani",
+        },
+        {
+          title: "Kütüphane Yönetim Sistemi — Öneri Sistemli Web Platformu",
+          description:
+            "React istemci, Node.js/Express API, MongoDB ve JWT kimlik doğrulamasıyla rol tabanlı bir kütüphane platformu. TF-IDF, kosinüs benzerliği ve hibrit öneri kullanan Python/scikit-learn tabanlı bir öneri servisi.",
+          tech: ["React", "Node.js", "MongoDB", "Python", "scikit-learn"],
+          github: "https://github.com/suleymanngulter/LMS",
         },
         {
           title: "Fitness Automation",
@@ -189,13 +310,6 @@ export const translations = {
           github: "https://github.com/suleymanngulter/AsistanAPI",
         },
         {
-          title: "Library Management System",
-          description:
-            "React arayüzü, Mikroservis mimarisi ve içerik/profil tabanlı öneriler için Python tabanlı yapay zeka (MongoDB, Authentication).",
-          tech: ["React", "Microservices", "Python", "MongoDB"],
-          github: "https://github.com/suleymanngulter/LMS",
-        },
-        {
           title: "Real Estate & Car Rental System Analysis & Design",
           description:
             "Kiralama sistemi için gereksinim, senaryo, teknik ve hukuki fizibilite analizi ve tasarımı.",
@@ -217,10 +331,10 @@ export const translations = {
       location: "İstanbul, Kocaeli",
       eyebrow: "İletişim",
       formTitle: "Bir mesaj bırakın",
-      formHint: "E-posta veya LinkedIn üzerinden dönüş yapıyorum.",
+      formHint: "Dönüşler e-posta veya LinkedIn üzerinden.",
       send: "E-posta gönder",
       points: [
-        "Node.js ve .NET ile backend",
+        "Node.js, TypeScript ve NestJS ile backend",
         "Mikroservis ve clean architecture",
         "Hızlı, net iletişim",
       ],
@@ -240,19 +354,20 @@ export const translations = {
       education: "Education",
       experience: "Experience",
       skills: "Skills",
+      openSource: "Open Source",
       projects: "Projects",
       contact: "Contact",
     },
     hero: {
       hello: "Hi, I'm",
       tagline:
-        "Software Engineer · Node.js · .NET · Microservices · Building efficient, sustainable solutions.",
+        "Software Engineer · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
       viewProjects: "View Projects",
       getInTouch: "Get in Touch",
     },
     about: {
       title: "About",
-      text: "I enjoy providing benefits to human life and society. I believe that in today's world, the most effective way to do this is as a Computer Engineer. While performing my work, I aim for the most efficient reflection on life. In every project analysis and design, I strive to deliver the best results with the most reasonable costs, prioritizing efficiency, sustainability, and social benefit as my primary goals.",
+      text: "Software engineer working in backend development: APIs with Node.js, TypeScript and NestJS, data layers with PostgreSQL and MySQL, and queue-based asynchronous workflows. Search pipelines with embeddings, pgvector and reranking. Services verified with unit and integration tests and delivered with Docker. Development with AI coding tools, with generated code reviewed for design, tests and behavior before it ships.",
     },
     education: {
       title: "Education",
@@ -262,7 +377,7 @@ export const translations = {
           school: "Düzce University",
           dateRange: educationDates.duzce,
           program: "Computer Engineering",
-          gpa: "3.23",
+          gpa: "3.19",
           extra: null as string | null,
         },
         {
@@ -289,49 +404,64 @@ export const translations = {
           title: "Software Engineer",
           dateRange: experienceDates.yukatech,
           org: "Yukatech Bilişim A.Ş.",
-          description:
-            "Worked as a Software Engineer. Developed various projects in Backend, Clean Architecture, and Microservice Architecture with Node.js.",
+          highlights: [
+            "REST API development with Node.js, TypeScript and NestJS, with services structured around Clean Architecture.",
+            "Asynchronous workflows with BullMQ and pg-boss; Redis for caching and rate limiting.",
+            "Data modeling with PostgreSQL and MySQL; data access with TypeORM and Prisma; authorization with JWT and role checks.",
+            "A search pipeline on Python FastAPI services with embeddings (BGE-M3), pgvector retrieval and cross-encoder reranking; LLM observability with Langfuse and OpenTelemetry.",
+            "Unit and integration tests, linting and security scans in GitLab CI; services run with Docker Compose.",
+          ],
           link: null as string | null,
         },
         {
-          title: "Entrepreneurship Marathon",
+          title: "Entrepreneur — SATaiLITE",
           dateRange: experienceDates.satailite,
-          org: "Düzce Teknopark",
-          description:
-            "Became one of the finalist teams with the SATaiLITE flood risk detection system idea. Gained experience in entrepreneurship, business idea development, business models, and target audience identification.",
-          link: "https://github.com/suleymanngulter/SATaiLITE-StartUp",
+          org: "Entrepreneurship Marathon, Düzce Teknopark",
+          highlights: [
+            "Co-developed an AI-assisted flood-risk detection concept combining satellite imagery, historical flood records and meteorological data; finalist team at Düzce Teknopark.",
+            "Designed the technical approach around NDWI and SAR data for water/surface analysis, with CNN, LSTM and ResNet models planned for segmentation and change detection.",
+          ],
+          link: "https://github.com/suleymanngulter/SATaiLITE-StartUp" as string | null,
         },
         {
-          title: "GDG On Campus Düzce University Hackathon Coordinator",
+          title: "Hackathon Coordinator",
           dateRange: experienceDates.gdg,
-          org: "Düzce University",
-          description:
-            "As Hackathon Coordinator, I restructured interview strategies by forming a team with high adaptability and openness to learning beyond technical competence. Built a solution-oriented perspective and open-minded culture, creating a dynamic atmosphere that efficiently manages crises.",
+          org: "GDG On Campus Düzce University",
+          highlights: [
+            "Built and coordinated the team; redesigned interviews to evaluate learning ability, collaboration and technical competence.",
+            "Planned hackathon operations and distributed responsibilities; took part in event delivery and crisis management.",
+          ],
           link: null as string | null,
         },
         {
           title: "Backend Developer Intern",
           dateRange: experienceDates.tersan,
           org: "Tersan Shipyard",
-          description:
-            "Worked in ERP Programming. Gained Backend development experience with .NET Core Web API, Microservices Architecture, and DevOps processes.",
+          highlights: [
+            "Backend development with .NET Core on ERP services, working with REST APIs and SOAP integrations.",
+            "Worked on data access with a layered architecture and Entity Framework, and on containerization with Docker.",
+          ],
           link: null as string | null,
-        },
-        {
-          title: "Entrepreneurship Marathon",
-          dateRange: experienceDates.tarlabot,
-          org: "Düzce Teknopark",
-          description:
-            "Ranked among the finalist teams with TarlaBot, an unmanned agricultural vehicle project. Gained significant experience in idea development and teamwork.",
-          link: "https://github.com/suleymanngulter/TarlaBotStartUp",
         },
         {
           title: "Mobile Developer Intern",
           dateRange: experienceDates.tba,
           org: "TBA Academy",
-          description:
-            "Completed an internship in mobile application development with Flutter and developed a library automation application.",
+          highlights: [
+            "Developed a cross-platform library automation application with Flutter and Dart.",
+            "Built the book listing, search and administration screens with reusable widgets.",
+          ],
           link: null as string | null,
+        },
+        {
+          title: "Entrepreneur — TarlaBot",
+          dateRange: experienceDates.tarlabot,
+          org: "Entrepreneurship Marathon, Düzce Teknopark",
+          highlights: [
+            "Designed the system concept and mobile interface prototype for an unmanned agricultural vehicle startup selected as a finalist.",
+            "Contributed to requirements analysis, product positioning, the business model and the jury presentation.",
+          ],
+          link: "https://github.com/suleymanngulter/TarlaBotStartUp" as string | null,
         },
       ],
     },
@@ -341,54 +471,159 @@ export const translations = {
         {
           name: "Backend",
           items: [
-            ".NET Core",
             "Node.js",
-            "Entity Framework",
-            "Multitier Architecture",
+            "TypeScript",
+            "NestJS",
+            "Express.js",
+            "Go",
+            "C#",
+            "ASP.NET Core",
+            "Python",
+            "FastAPI",
+            "Rust",
+            "REST APIs",
+            "Clean Architecture",
             "Microservices",
           ],
         },
         {
-          name: "Database",
-          items: ["MSSQL", "MySQL", "MongoDB", "PostgreSQL"],
-        },
-        {
-          name: "AI & ML",
-          items: ["RAG", "LLM Fine-tuning", "Similarity Metrics"],
-        },
-        {
-          name: "Mobile",
-          items: ["Flutter", "React-Native"],
-        },
-        {
-          name: "Soft Skills",
+          name: "Data",
           items: [
-            "Management",
-            "Organization",
-            "Innovative Thinking",
-            "Teamwork",
+            "PostgreSQL",
+            "pgvector",
+            "MySQL",
+            "MongoDB",
+            "Redis",
+            "TimescaleDB",
+            "Prisma",
+            "TypeORM",
+            "Entity Framework Core",
+            "SQLAlchemy",
+            "S3",
+            "Apache DataFusion",
+            "Polars",
+            "Parquet",
           ],
+        },
+        {
+          name: "AI & Search",
+          items: [
+            "RAG",
+            "Embeddings (BGE-M3)",
+            "Cross-encoder Reranking",
+            "Ollama",
+            "Gemini",
+            "ChromaDB",
+            "Langfuse",
+            "OpenTelemetry",
+            "PyTorch",
+            "Transformers",
+          ],
+        },
+        {
+          name: "Messaging & Delivery",
+          items: [
+            "RabbitMQ",
+            "BullMQ",
+            "pg-boss",
+            "Docker",
+            "Docker Compose",
+            "GitLab CI",
+            "Prometheus",
+            "Grafana",
+          ],
+        },
+      ],
+    },
+    openSource: {
+      title: "Open Source",
+      merged: "Merged",
+      viewPr: "View PR",
+      items: [
+        {
+          title: "JSONBench: Apache DataFusion",
+          repo: "ClickHouse/ClickBench",
+          number: 3573,
+          date: { start: { month: 11, year: 2026 } },
+          description:
+            "Added Apache DataFusion to ClickHouse's JSON analytics benchmark, as a Rust binary that loads Bluesky NDJSON into Zstd-compressed Parquet shards.",
+          tech: ["Rust", "Apache DataFusion", "Parquet"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/3573",
+        },
+        {
+          title: "JSONBench: Polars",
+          repo: "ClickHouse/ClickBench",
+          number: 3572,
+          date: { start: { month: 11, year: 2026 } },
+          description:
+            "Added Polars to the same benchmark, with a lightweight Python HTTP query server and streaming execution.",
+          tech: ["Python", "Polars"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/3572",
+        },
+        {
+          title: "pg_deltax update",
+          repo: "ClickHouse/ClickBench",
+          number: 3649,
+          date: { start: { month: 12, year: 2026 } },
+          description:
+            "Updated the pg_deltax PostgreSQL extension to a pinned upstream commit, running it on x86_64 from a prebuilt AlmaLinux 9 RPM container.",
+          tech: ["PostgreSQL", "Docker", "RPM"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/3649",
         },
       ],
     },
     projects: {
       title: "Projects",
-      live: "Live",
       viewOnGitHub: "View on GitHub",
       items: [
         {
-          title: "Kumsal Restaurant",
+          title: "Kumsal Restaurant — Microservice Web Application",
           description:
-            "A microservice restaurant system built with Clean Architecture. TypeScript (Node) services, a Go newsletter service, RabbitMQ, PostgreSQL, Docker Compose, JWT, and CQRS catalog.",
-          tech: ["TypeScript", "Go", "Microservices", "PostgreSQL", "RabbitMQ", "Docker"],
+            "API gateway, auth, restaurant, order and kitchen services in Express.js and TypeScript; newsletter service in Go. RabbitMQ and a transactional outbox for events between services, a separate PostgreSQL database per service, CQRS for the catalog; monitoring with Prometheus and Grafana.",
+          tech: ["TypeScript", "Go", "RabbitMQ", "PostgreSQL", "Redis", "Docker"],
           github: "https://github.com/suleymanngulter/Restoran-Uygulamasi",
         },
         {
-          title: "AsistanBro",
+          title: "NeuroPDF — AI-Powered PDF Workspace",
           description:
-            "Privacy-first, local-backend AI coding assistant for VS Code. Your code stays on the machine; you bring your own Groq, Gemini, or OpenRouter key. Semantic cache, multi-provider failover, and usage tracking.",
-          tech: ["Python", "FastAPI", "VS Code", "Docker"],
+            "Graduation project. Autonomous tool routing, RAG, persistent conversation memory and browser-side PDF operations. PostgreSQL for chat history, Redis/Celery for background jobs, ChromaDB with Gemini/Ollama for retrieval and generation.",
+          tech: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "ChromaDB"],
+          github: "https://github.com/BM-NeuroPDF/NeuroPDF",
+        },
+        {
+          title: "AsistanBro — AI Coding Assistant for VS Code",
+          description:
+            "A privacy-first local coding assistant: a TypeScript VS Code extension backed by FastAPI. Semantic caching with ChromaDB, usage/cost tracking with SQLite; failover routing between Groq, Gemini and OpenRouter with a circuit breaker.",
+          tech: ["TypeScript", "Python", "FastAPI", "ChromaDB", "Docker"],
           github: "https://github.com/suleymanngulter/asistanbro",
+        },
+        {
+          title: "StudentMarket — Student Marketplace Mobile App",
+          description:
+            "A student marketplace built with React Native/Expo. Modular FastAPI backend, PostgreSQL/Supabase data layer; WebSockets and Redis Pub/Sub for real-time chat, Celery for asynchronous tasks.",
+          tech: ["React Native", "FastAPI", "PostgreSQL", "Redis", "Celery"],
+          github: null,
+        },
+        {
+          title: "Banking App — Full-Stack Web Application",
+          description:
+            "Banking workflows with a Node.js/Express and TypeScript API, a React dashboard and a TypeORM/PostgreSQL data layer. Redis for refresh-token storage and rate limiting, JWT security, Docker orchestration.",
+          tech: ["Node.js", "TypeScript", "React", "PostgreSQL", "Redis"],
+          github: null,
+        },
+        {
+          title: "Borsa MCP Assistant — MCP Server for Portfolio Tracking",
+          description:
+            "A Python/FastMCP server exposing portfolio tools. yfinance and TEFAS for market data, SQLite for watchlists and history, Gemini for analysis; scheduled SMTP/Telegram alerts and a FastAPI REST interface.",
+          tech: ["Python", "FastMCP", "FastAPI", "SQLite", "Gemini"],
+          github: "https://github.com/suleymanngulter/borsa-mcp-asistani",
+        },
+        {
+          title: "Library Management System — Web Platform with Recommendations",
+          description:
+            "A role-based library platform with a React client, Node.js/Express API, MongoDB and JWT authentication. A Python/scikit-learn recommendation service using TF-IDF, cosine similarity and hybrid recommendations.",
+          tech: ["React", "Node.js", "MongoDB", "Python", "scikit-learn"],
+          github: "https://github.com/suleymanngulter/LMS",
         },
         {
           title: "Fitness Automation",
@@ -419,13 +654,6 @@ export const translations = {
           github: "https://github.com/suleymanngulter/AsistanAPI",
         },
         {
-          title: "Library Management System",
-          description:
-            "A system featuring a React UI, Microservices architecture, and a Python-based AI for content and profile-based recommendations (MongoDB, Authentication).",
-          tech: ["React", "Microservices", "Python", "MongoDB"],
-          github: "https://github.com/suleymanngulter/LMS",
-        },
-        {
           title: "Real Estate & Car Rental System Analysis & Design",
           description:
             "Requirements, scenario, technical, and legal feasibility analysis and design for a rental system.",
@@ -451,7 +679,7 @@ export const translations = {
       formHint: "I reply via email or LinkedIn.",
       send: "Send email",
       points: [
-        "Backend with Node.js and .NET",
+        "Backend with Node.js, TypeScript and NestJS",
         "Microservices and clean architecture",
         "Clear, fast communication",
       ],

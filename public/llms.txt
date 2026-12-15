@@ -1,14 +1,21 @@
 # Süleyman Gülter
 
-> Software engineer (Bilgisayar Mühendisi) from Türkiye building backend systems with Node.js and .NET, Clean Architecture and microservices, plus RAG/LLM tooling. This site is a one-page portfolio in Turkish and English.
+> Software engineer (Bilgisayar Mühendisi) from Türkiye building backend systems with Node.js, TypeScript and NestJS, Clean Architecture and microservices, plus RAG and search pipelines. This site is a one-page portfolio in Turkish and English.
 
 ## Pages
 
-- [Portfolio (Türkçe)](https://www.suleymangulter.com/): about, education, experience, skills, projects, contact
+- [Portfolio (Türkçe)](https://www.suleymangulter.com/): about, education, experience, skills, open source, projects, contact
 - [Portfolio (English)](https://www.suleymangulter.com/en): the same content in English
+
+## Open source
+
+- [ClickHouse/ClickBench #3573](https://github.com/ClickHouse/ClickBench/pull/3573): added Apache DataFusion to JSONBench (merged)
+- [ClickHouse/ClickBench #3572](https://github.com/ClickHouse/ClickBench/pull/3572): added Polars to JSONBench (merged)
+- [ClickHouse/ClickBench #3649](https://github.com/ClickHouse/ClickBench/pull/3649): updated the pg_deltax PostgreSQL extension (merged)
 
 ## Selected projects
 
+- [Kumsal Restaurant](https://github.com/suleymanngulter/Restoran-Uygulamasi): microservice restaurant application with TypeScript, Go, RabbitMQ and PostgreSQL
 - [AsistanBro](https://github.com/suleymanngulter/asistanbro): privacy-first, local-backend AI coding assistant for VS Code with a universal LLM provider harness
 - [AsistanAPI](https://github.com/suleymanngulter/AsistanAPI)
 - [SATaiLITE](https://github.com/suleymanngulter/SATaiLITE-StartUp): flood-risk detection startup idea, finalist at the Düzce Teknopark Entrepreneurship Marathon

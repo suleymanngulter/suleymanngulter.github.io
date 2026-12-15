@@ -24,7 +24,7 @@ Site tamamen istemci tarafında çalışır (SPA); Vercel gibi statik hostingler
 | Çok dil | Türkçe ve İngilizce; bayrak ile dil değiştirme, tercih adres çubuğunda ve tarayıcıda saklanır |
 | Açık tema | Sabit açık renk paleti |
 | Responsive | Mobil ve masaüstü uyumlu |
-| Bölümler | Hero, Hakkımda, Eğitim, Deneyim, Beceriler, Projeler, İletişim |
+| Bölümler | Hero, Hakkımda, Eğitim, Deneyim, Beceriler, Açık Kaynak, Projeler, İletişim |
 | Proje linkleri | Proje kartlarına tıklanınca GitHub (veya belirlediğiniz) adresine gider |
 
 ---

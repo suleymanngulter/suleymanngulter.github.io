@@ -25,17 +25,17 @@ export const SEO: Record<
   { title: string; description: string; ogLocale: string; ogImageAlt: string; jobTitle: string }
 > = {
   tr: {
-    title: "Süleyman Gülter | Yazılım Mühendisi · Node.js, .NET",
+    title: "Süleyman Gülter | Yazılım Mühendisi · Node.js, TypeScript",
     description:
-      "Süleyman Gülter, Node.js ve .NET ile backend, Clean Architecture ve mikroservis projeleri geliştiren bir yazılım mühendisi. Projeler, deneyim ve iletişim.",
+      "Süleyman Gülter, Node.js, TypeScript ve NestJS ile backend ve arama pipeline'ları geliştiren bir yazılım mühendisi. Açık kaynak katkıları, projeler ve deneyim.",
     ogLocale: "tr_TR",
     ogImageAlt: "Süleyman Gülter, Software Engineer: Node.js, .NET, mikroservis",
     jobTitle: "Yazılım Mühendisi",
   },
   en: {
-    title: "Süleyman Gülter | Software Engineer · Node.js, .NET",
+    title: "Süleyman Gülter | Software Engineer · Node.js, TypeScript",
     description:
-      "Süleyman Gülter is a software engineer building backend systems with Node.js and .NET, Clean Architecture and microservices. Projects, experience and contact.",
+      "Süleyman Gülter is a software engineer building backend systems and search pipelines with Node.js, TypeScript and NestJS. Open source, projects and experience.",
     ogLocale: "en_US",
     ogImageAlt: "Süleyman Gülter, Software Engineer: Node.js, .NET, microservices",
     jobTitle: "Software Engineer",
@@ -44,6 +44,8 @@ export const SEO: Record<
 
 const KNOWS_ABOUT = [
   "Node.js",
+  "TypeScript",
+  "NestJS",
   ".NET",
   "Microservices",
   "Clean Architecture",
