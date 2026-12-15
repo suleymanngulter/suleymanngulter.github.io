@@ -427,14 +427,10 @@ export function Portfolio({ lang }: { lang: Locale }) {
                 </a>
               </article>
             ))}
-            {t.projects.items.map((project, index) => {
+            {t.projects.items.map((project) => {
               const href = project.github ?? null;
-              const featured = index === 0;
               return (
                 <article key={project.title} className="sp-card flex flex-col">
-                  {featured && (
-                    <span className="sp-badge mb-6">{lang === "tr" ? "Öne çıkan" : "Featured"}</span>
-                  )}
                   <h3 className="sp-h4">{project.title}</h3>
                   <p className="sp-body flex-1">{project.description}</p>
                   <ul className="mt-8 flex flex-col gap-3">
@@ -446,7 +442,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
                     ))}
                   </ul>
                   {href && (
-                    <a href={href} target="_blank" rel="noreferrer" className={`sp-btn mt-8 w-full ${featured ? "sp-btn-primary" : "sp-btn-ghost"}`}>
+                    <a href={href} target="_blank" rel="noreferrer" className="sp-btn sp-btn-ghost mt-8 w-full">
                       {t.projects.viewOnGitHub} →
                     </a>
                   )}
