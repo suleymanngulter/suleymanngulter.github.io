@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Portfolio (Türkçe)](https://www.suleymangulter.com/): about, education, experience, skills, open source, projects, contact
+- [Portfolio (Türkçe)](https://www.suleymangulter.com/): about, education, experience, skills, projects, contact
 - [Portfolio (English)](https://www.suleymangulter.com/en): the same content in English
 
 ## Open source

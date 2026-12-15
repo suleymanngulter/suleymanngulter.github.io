@@ -59,7 +59,6 @@ const navIds = [
   { href: "#egitim", key: "education" as const },
   { href: "#deneyim", key: "experience" as const },
   { href: "#beceriler", key: "skills" as const },
-  { href: "#acik-kaynak", key: "openSource" as const },
   { href: "#projeler", key: "projects" as const },
   { href: "#iletisim", key: "contact" as const },
 ];
@@ -403,13 +402,13 @@ export function Portfolio({ lang }: { lang: Locale }) {
           </div>
         </section>
 
-        <section id="acik-kaynak" className="sp-section sp-container">
-          <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Katkılar" : "Contributions"}</p>
-          <h2 className="sp-h2 text-center">{t.openSource.title}</h2>
+        <section id="projeler" className="sp-section sp-container">
+          <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Projeler" : "Projects"}</p>
+          <h2 className="sp-h2 text-center">{t.projects.title}</h2>
           <div className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.openSource.items.map((item) => (
               <article key={item.number} className="sp-card flex flex-col">
-                <span className="sp-badge mb-6">{t.openSource.merged}</span>
+                <span className="sp-badge mb-6">{t.openSource.label}</span>
                 <h3 className="sp-h4">{item.title}</h3>
                 <p className="sp-caption mb-4">
                   {item.repo} · {formatDateRange(lang, item.date)}
@@ -428,13 +427,6 @@ export function Portfolio({ lang }: { lang: Locale }) {
                 </a>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section id="projeler" className="sp-section sp-container">
-          <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Projeler" : "Projects"}</p>
-          <h2 className="sp-h2 text-center">{t.projects.title}</h2>
-          <div className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.projects.items.map((project, index) => {
               const href = project.github ?? null;
               const featured = index === 0;
