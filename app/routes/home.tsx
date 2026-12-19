@@ -7,6 +7,9 @@ import {
   type Locale,
 } from "../i18n/translations";
 import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
   LOCALE_PATH,
   OG_IMAGE,
   SEO,
@@ -62,6 +65,66 @@ const navIds = [
   { href: "#projeler", key: "projects" as const },
   { href: "#iletisim", key: "contact" as const },
 ];
+
+const sectionIds = navIds.map(({ href }) => href.slice(1));
+
+/** Ekranda hangi bölümün olduğunu izler; menüde o bölümü işaretlemek için. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      // Ekranın üst-orta bandına giren bölüm "aktif" sayılır.
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [ids]);
+
+  return active;
+}
+
+/** Yeni sekmede açılan bağlantı: ekran okuyuculara bunu söyler. */
+function ExternalLink({
+  href,
+  className,
+  newTabLabel,
+  children,
+}: {
+  href: string;
+  className?: string;
+  newTabLabel: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className={className}>
+      {children}
+      <span className="sr-only"> {newTabLabel}</span>
+    </a>
+  );
+}
+
+function TechTags({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="sp-tags">
+      {items.map((tech) => (
+        <li key={tech} className="sp-tag">
+          {tech}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const LETTER_DEPTH = 11;
 
@@ -209,16 +272,34 @@ export function Portfolio({ lang }: { lang: Locale }) {
   }, [searchParams, lang, navigate]);
 
   const t = translations[lang];
+  const activeSection = useActiveSection(sectionIds);
+
+  // Mobil menü açıkken Escape ile kapanır.
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
     <div className="sp-shell">
+      <a href="#icerik" className="sp-skip-link">
+        {t.a11y.skipToContent}
+      </a>
       <header className="sp-header">
         <nav className="sp-container sp-nav" aria-label="Primary">
           <BrandLogo />
           <ul className="sp-nav-links">
             {navIds.map(({ href, key }) => (
               <li key={href}>
-                <a href={href} className="sp-nav-link">
+                <a
+                  href={href}
+                  className="sp-nav-link"
+                  aria-current={activeSection === href.slice(1) ? "location" : undefined}
+                >
                   {t.nav[key]}
                 </a>
               </li>
@@ -232,8 +313,9 @@ export function Portfolio({ lang }: { lang: Locale }) {
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+              aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
               aria-expanded={menuOpen}
+              aria-controls="mobil-menu"
               className="sp-btn-icon sp-menu-btn"
             >
               {menuOpen ? (
@@ -249,11 +331,16 @@ export function Portfolio({ lang }: { lang: Locale }) {
           </div>
         </nav>
         {menuOpen && (
-          <div className="sp-mobile-menu sp-mobile-panel">
+          <div id="mobil-menu" className="sp-mobile-menu sp-mobile-panel">
             <ul className="flex flex-col gap-1">
               {navIds.map(({ href, key }) => (
                 <li key={href}>
-                  <a href={href} onClick={() => setMenuOpen(false)} className="block min-h-12 px-2 py-3 sp-nav-link">
+                  <a
+                    href={href}
+                    onClick={() => setMenuOpen(false)}
+                    className="block min-h-12 px-2 py-3 sp-nav-link"
+                    aria-current={activeSection === href.slice(1) ? "location" : undefined}
+                  >
                     {t.nav[key]}
                   </a>
                 </li>
@@ -268,7 +355,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
         )}
       </header>
 
-      <main>
+      <main id="icerik" tabIndex={-1} className="outline-none">
         <section className="sp-hero sp-container">
           <p className="sp-eyebrow mb-6">{t.hero.hello}</p>
           <h1 className="sp-h1 max-w-5xl">Süleyman Gülter</h1>
@@ -291,20 +378,6 @@ export function Portfolio({ lang }: { lang: Locale }) {
             <article>
               <span className="sp-icon-ring" aria-hidden>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </span>
-              <h3 className="sp-h4">{t.contact.location}</h3>
-              <p className="sp-body">
-                {lang === "tr"
-                  ? "Düzce Üniversitesi Bilgisayar Mühendisliği. GNO 3.19."
-                  : "Computer Engineering at Düzce University. GPA 3.19."}
-              </p>
-            </article>
-            <article>
-              <span className="sp-icon-ring" aria-hidden>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5">
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
@@ -314,6 +387,21 @@ export function Portfolio({ lang }: { lang: Locale }) {
                 {lang === "tr"
                   ? "Node.js, TypeScript, NestJS, Clean Architecture ve mikroservis."
                   : "Node.js, TypeScript, NestJS, Clean Architecture and microservices."}
+              </p>
+            </article>
+            <article>
+              <span className="sp-icon-ring" aria-hidden>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+              </span>
+              <h3 className="sp-h4">{lang === "tr" ? "Veri" : "Data"}</h3>
+              <p className="sp-body">
+                {lang === "tr"
+                  ? "PostgreSQL ve MySQL ile veri modelleme, Redis ve kuyruk tabanlı asenkron iş akışları."
+                  : "Data modeling with PostgreSQL and MySQL, Redis and queue-based asynchronous workflows."}
               </p>
             </article>
             <article>
@@ -359,23 +447,20 @@ export function Portfolio({ lang }: { lang: Locale }) {
           <ul className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.experience.items.map((exp) => (
               <li key={exp.title + formatDateRange(lang, exp.dateRange)} className="sp-card flex flex-col">
-                <p className="sp-quote" aria-hidden>
-                  ”
+                <h3 className="sp-h4 mb-2">{exp.title}</h3>
+                <p className="mb-6 text-sm text-[var(--text)]">
+                  {exp.org}
+                  <span className="sp-caption"> · {formatDateRange(lang, exp.dateRange)}</span>
                 </p>
-                <h3 className="sp-h4">{exp.title}</h3>
                 <ul className="sp-body flex flex-1 list-disc flex-col gap-3 pl-5">
                   {exp.highlights.map((highlight) => (
                     <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
-                <p className="mt-8 text-sm text-[var(--text)]">
-                  {exp.org}
-                  <span className="sp-caption"> · {formatDateRange(lang, exp.dateRange)}</span>
-                </p>
                 {exp.link && (
-                  <a href={exp.link} target="_blank" rel="noreferrer" className="sp-link mt-4">
+                  <ExternalLink href={exp.link} className="sp-link mt-6" newTabLabel={t.a11y.newTab}>
                     {t.experience.projectLink} ↗
-                  </a>
+                  </ExternalLink>
                 )}
               </li>
             ))}
@@ -389,14 +474,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
             {t.skills.categories.map((category) => (
               <div key={category.name} className="sp-card">
                 <h3 className="sp-h4">{category.name}</h3>
-                <ul className="grid gap-4 sm:grid-cols-2">
-                  {category.items.map((skill) => (
-                    <li key={skill} className="flex items-start gap-3 text-[var(--text)]">
-                      <CheckIcon />
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
+                <TechTags items={category.items} />
               </div>
             ))}
           </div>
@@ -413,18 +491,11 @@ export function Portfolio({ lang }: { lang: Locale }) {
                 <p className="sp-caption mb-4">
                   {item.repo} · {formatDateRange(lang, item.date)}
                 </p>
-                <p className="sp-body flex-1">{item.description}</p>
-                <ul className="mt-8 flex flex-col gap-3">
-                  {item.tech.map((tech) => (
-                    <li key={tech} className="flex items-center gap-3 text-sm text-[var(--text)]">
-                      <CheckIcon />
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-                <a href={item.url} target="_blank" rel="noreferrer" className="sp-btn sp-btn-ghost mt-8 w-full">
-                  {t.openSource.viewPr} #{item.number} →
-                </a>
+                <p className="sp-body mb-6 flex-1">{item.description}</p>
+                <TechTags items={item.tech} />
+                <ExternalLink href={item.url} className="sp-btn sp-btn-ghost mt-8 w-full" newTabLabel={t.a11y.newTab}>
+                  {t.openSource.viewPr} #{item.number} ↗
+                </ExternalLink>
               </article>
             ))}
             {t.projects.items.map((project) => {
@@ -432,23 +503,41 @@ export function Portfolio({ lang }: { lang: Locale }) {
               return (
                 <article key={project.title} className="sp-card flex flex-col">
                   <h3 className="sp-h4">{project.title}</h3>
-                  <p className="sp-body flex-1">{project.description}</p>
-                  <ul className="mt-8 flex flex-col gap-3">
-                    {project.tech.map((tech) => (
-                      <li key={tech} className="flex items-center gap-3 text-sm text-[var(--text)]">
-                        <CheckIcon />
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="sp-body mb-6 flex-1">{project.description}</p>
+                  <TechTags items={project.tech} />
                   {href && (
-                    <a href={href} target="_blank" rel="noreferrer" className="sp-btn sp-btn-ghost mt-8 w-full">
-                      {t.projects.viewOnGitHub} →
-                    </a>
+                    <ExternalLink href={href} className="sp-btn sp-btn-ghost mt-8 w-full" newTabLabel={t.a11y.newTab}>
+                      {t.projects.viewOnGitHub} ↗
+                    </ExternalLink>
                   )}
                 </article>
               );
             })}
+          </div>
+
+          <div className="sp-other-projects">
+            <h3 className="sp-h4">{t.projects.othersTitle}</h3>
+            <ul className="sp-other-list">
+              {t.projects.others.map((project) => {
+                const href = project.github ?? null;
+                return (
+                  <li key={project.title}>
+                    <div>
+                      <p className="font-medium text-[var(--text)]">{project.title}</p>
+                      <p className="sp-caption mt-1">{project.description}</p>
+                    </div>
+                    <TechTags items={project.tech} />
+                    {href ? (
+                      <ExternalLink href={href} className="sp-link text-sm" newTabLabel={t.a11y.newTab}>
+                        GitHub ↗
+                      </ExternalLink>
+                    ) : (
+                      <span aria-hidden />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
@@ -472,24 +561,22 @@ export function Portfolio({ lang }: { lang: Locale }) {
               <p className="sp-body mb-8">{t.contact.formHint}</p>
               <div className="flex flex-col gap-6">
                 <div>
-                  <span className="sp-label">{lang === "tr" ? "E-posta" : "Work email"}</span>
-                  <a href="mailto:suleymangulter2@gmail.com" className="sp-field break-all">
-                    <MailIcon className="h-5 w-5 shrink-0 text-[var(--primary)]" />
-                    suleymangulter2@gmail.com
+                  <a href={`mailto:${EMAIL}`} className="sp-btn sp-btn-primary w-full">
+                    <MailIcon className="h-5 w-5 shrink-0" />
+                    {t.contact.send}
                   </a>
+                  {/* Adres düz metin: kopyalamak isteyen için, ikinci bir tıklama hedefi yok. */}
+                  <p className="sp-caption mt-3 select-all break-all text-center">{EMAIL}</p>
                 </div>
-                <a href="mailto:suleymangulter2@gmail.com" className="sp-btn sp-btn-primary w-full">
-                  {t.contact.send} →
-                </a>
                 <div className="sp-social-links">
-                  <a href="https://github.com/suleymanngulter/" target="_blank" rel="noreferrer" className="sp-social-link">
+                  <ExternalLink href={GITHUB_URL} className="sp-social-link" newTabLabel={t.a11y.newTab}>
                     <GitHubIcon className="h-5 w-5" />
                     <span>GitHub</span>
-                  </a>
-                  <a href="https://www.linkedin.com/in/suleymanngulter/" target="_blank" rel="noreferrer" className="sp-social-link">
+                  </ExternalLink>
+                  <ExternalLink href={LINKEDIN_URL} className="sp-social-link" newTabLabel={t.a11y.newTab}>
                     <LinkedInIcon className="h-5 w-5" />
                     <span>LinkedIn</span>
-                  </a>
+                  </ExternalLink>
                 </div>
                 <p className="sp-caption">{t.contact.location}</p>
               </div>
