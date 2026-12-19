@@ -21,6 +21,36 @@ export const translations = {
       viewProjects: "Projeleri Gör",
       getInTouch: "İletişime Geç",
     },
+    journey: {
+      scrollHint: "Kaydır",
+      chapters: [
+        {
+          index: "01 — Backend",
+          title: "API'ler ve servisler",
+          text: "Node.js, TypeScript ve NestJS ile REST API'ler; Clean Architecture ve mikroservis tasarımı.",
+        },
+        {
+          index: "02 — Veri",
+          title: "Veri katmanı ve kuyruklar",
+          text: "PostgreSQL ve MySQL ile şema tasarımı; kuyruk tabanlı asenkron iş akışları.",
+        },
+        {
+          index: "03 — AI & Search",
+          title: "Anlamla arama",
+          text: "Embedding, pgvector retrieval ve cross-encoder reranking ile arama pipeline'ları.",
+        },
+        {
+          index: "04 — Kalite",
+          title: "Test ve yayına alma",
+          text: "Unit ve integration testleriyle doğrulanan, Docker ile yayına alınan servisler.",
+        },
+        {
+          index: "05 — Açık kaynak",
+          title: "İncelenmiş kod",
+          text: "Açık kaynak projelere katkılar; yapay zekâ araçlarıyla üretilen kodu yayına almadan önce tasarım, test ve davranış açısından inceleme.",
+        },
+      ],
+    },
     about: {
       title: "Hakkımda",
       text: "Backend geliştirme alanında çalışan yazılım mühendisi. Node.js, TypeScript ve NestJS ile API geliştirme, PostgreSQL ve MySQL ile veri katmanını tasarlama, kuyruk tabanlı asenkron iş akışlarını yönetme. Embedding, pgvector ve reranking ile arama pipeline'ları geliştirme. Servisleri unit ve integration testleriyle doğrulama ve Docker ile yayına alma. Yapay zekâ kodlama araçlarıyla geliştirme; üretilen kodu yayına almadan önce tasarım, test ve davranış açısından inceleme.",
@@ -382,6 +412,36 @@ export const translations = {
         "Software Engineer · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
       viewProjects: "View Projects",
       getInTouch: "Get in Touch",
+    },
+    journey: {
+      scrollHint: "Scroll",
+      chapters: [
+        {
+          index: "01 — Backend",
+          title: "APIs and services",
+          text: "REST APIs with Node.js, TypeScript and NestJS; clean architecture and microservice design.",
+        },
+        {
+          index: "02 — Data",
+          title: "Data layers and queues",
+          text: "Schema design with PostgreSQL and MySQL; queue-based asynchronous workflows.",
+        },
+        {
+          index: "03 — AI & Search",
+          title: "Search by meaning",
+          text: "Search pipelines with embeddings, pgvector retrieval and cross-encoder reranking.",
+        },
+        {
+          index: "04 — Quality",
+          title: "Testing and delivery",
+          text: "Services verified with unit and integration tests and shipped with Docker.",
+        },
+        {
+          index: "05 — Open source",
+          title: "Reviewed code",
+          text: "Contributions to open source projects; AI-generated code reviewed for design, tests and behavior before it ships.",
+        },
+      ],
     },
     about: {
       title: "About",
