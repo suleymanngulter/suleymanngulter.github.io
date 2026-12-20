@@ -18,7 +18,6 @@ export const translations = {
       hello: "Merhaba, ben",
       tagline:
         "Yazılım mühendisi: Node.js, TypeScript, NestJS, PostgreSQL ve AI & Search",
-      viewProjects: "Projeleri Gör",
       getInTouch: "İletişime Geç",
     },
     journey: {
@@ -425,7 +424,6 @@ export const translations = {
       hello: "Hi, I'm",
       tagline:
         "Software engineer: Node.js, TypeScript, NestJS, PostgreSQL and AI & Search",
-      viewProjects: "View Projects",
       getInTouch: "Get in Touch",
     },
     journey: {

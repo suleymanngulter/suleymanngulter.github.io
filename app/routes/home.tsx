@@ -67,7 +67,6 @@ const navIds = [
   { href: "#deneyim", key: "experience" as const },
   { href: "#beceriler", key: "skills" as const },
   { href: "#projeler", key: "projects" as const },
-  { href: "#iletisim", key: "contact" as const },
 ];
 
 const sectionIds = navIds.map(({ href }) => href.slice(1));
@@ -372,15 +371,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
             <>
               <p className="sp-eyebrow mb-6">{t.hero.hello}</p>
               <h1 className="sp-h1 max-w-5xl">Süleyman Gülter</h1>
-              <p className="sp-lead mx-auto mb-10">{t.hero.tagline}</p>
-              <div className="sp-cta-row">
-                <a href="#projeler" className="sp-btn sp-btn-primary">
-                  {t.hero.viewProjects}
-                </a>
-                <a href="#iletisim" className="sp-btn sp-btn-ghost">
-                  {t.hero.getInTouch}
-                </a>
-              </div>
+              <p className="sp-lead mx-auto">{t.hero.tagline}</p>
             </>
           }
         />
