@@ -17,10 +17,17 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/png", href: "/favicon-32.png?v=2", sizes: "32x32" },
   { rel: "icon", type: "image/png", href: "/favicon-48.png?v=2", sizes: "48x48" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
-  // Space Mono kendi sunucumuzdan (public/fonts, OFL): ilk çizimde yedek font → Space Mono kayması olmasın.
+  // Fontlar kendi sunucumuzdan (public/fonts, OFL): ilk çizimde yedek font → Space Mono kayması olmasın.
   ...["400-latin", "400-latin-ext", "700-latin", "700-latin-ext"].map((name) => ({
     rel: "preload",
     href: `/fonts/space-mono-${name}.woff2`,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous" as const,
+  })),
+  ...["latin", "latin-ext"].map((name) => ({
+    rel: "preload",
+    href: `/fonts/ibm-plex-sans-${name}.woff2`,
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous" as const,

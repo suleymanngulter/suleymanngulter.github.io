@@ -317,18 +317,21 @@ export const translations = {
           github: null,
         },
         {
-          title: "Bankacılık Uygulaması — Full-Stack Web Uygulaması",
-          description:
-            "Node.js/Express ve TypeScript API, React yönetim paneli ve TypeORM/PostgreSQL veri katmanıyla bankacılık iş akışları. Refresh token saklama ve rate limiting için Redis, JWT ile güvenlik, Docker ile orkestrasyon.",
-          tech: ["Node.js", "TypeScript", "React", "PostgreSQL", "Redis"],
-          github: null,
-        },
-        {
           title: "Borsa MCP Asistanı — Portföy Takibi için MCP Sunucusu",
           description:
             "Portföy araçları sunan bir Python/FastMCP sunucusu. Piyasa verisi için yfinance ve TEFAS, takip listesi ve geçmiş için SQLite, analiz için Gemini; scheduled SMTP/Telegram bildirimleri ve FastAPI REST arayüzü.",
           tech: ["Python", "FastMCP", "FastAPI", "SQLite", "Gemini"],
           github: "https://github.com/suleymanngulter/borsa-mcp-asistani",
+        },
+      ],
+      othersTitle: "Diğer projeler",
+      others: [
+        {
+          title: "Bankacılık Uygulaması — Full-Stack Web Uygulaması",
+          description:
+            "Node.js/Express ve TypeScript API, React yönetim paneli ve TypeORM/PostgreSQL veri katmanıyla bankacılık iş akışları. Refresh token saklama ve rate limiting için Redis, JWT ile güvenlik, Docker ile orkestrasyon.",
+          tech: ["Node.js", "TypeScript", "React", "PostgreSQL", "Redis"],
+          github: null,
         },
         {
           title: "Kütüphane Yönetim Sistemi — Öneri Sistemli Web Platformu",
@@ -338,41 +341,41 @@ export const translations = {
           github: "https://github.com/suleymanngulter/LMS",
         },
         {
-          title: "Fitness Automation",
+          title: "Fitness Otomasyonu",
           description:
             ".NET Framework, MSSQL ve Entity Framework ile masaüstü fitness yönetim uygulaması.",
           tech: [".NET", "MSSQL", "Entity Framework"],
           github: "https://github.com/suleymanngulter/fitness-otomasyonu",
         },
         {
-          title: "Library Automation",
+          title: "Kütüphane Otomasyonu",
           description: "Flutter ile geliştirilmiş kütüphane yönetim uygulaması.",
           tech: ["Flutter"],
           github: "https://github.com/suleymanngulter/kutuphane_otomasyonu",
         },
         {
-          title: "Income/Expense Analysis App",
+          title: "Gelir/Gider Analiz Uygulaması",
           description:
             ".NET Core Web API, Entity Framework, MySQL, REST API ve Authentication ile masaüstü finansal yönetim uygulaması.",
           tech: [".NET Core", "Entity Framework", "MySQL", "REST API"],
           github: "https://github.com/suleymanngulter/GelirGiderAnalizi",
         },
         {
-          title: "Assistant API",
+          title: "Asistan API",
           description:
             "Gelen kutunuzdaki okunmamış e-postaları ChatGPT API ile özetleyen yapay zeka asistanı. .NET Core Web API ile geliştirildi.",
           tech: [".NET Core", "ChatGPT API"],
           github: "https://github.com/suleymanngulter/AsistanAPI",
         },
         {
-          title: "Real Estate & Car Rental System Analysis & Design",
+          title: "Emlak ve Araç Kiralama Sistemi Analiz ve Tasarımı",
           description:
             "Kiralama sistemi için gereksinim, senaryo, teknik ve hukuki fizibilite analizi ve tasarımı.",
           tech: ["Analysis", "Design"],
           github: "https://github.com/suleymanngulter/Emlak_ve_Arac_Kiralama_Sistemi_Analiz_Tasarimi",
         },
         {
-          title: "Vehicle Sales & Technical Service Tracking System",
+          title: "Araç Satış ve Teknik Servis Takip Sistemi",
           description:
             "Araç satış ve teknik servis takibi için ekip projesi. .NET Framework masaüstü uygulaması, MSSQL ile veritabanı işlemleri (triggers, stored procedures).",
           tech: [".NET", "MSSQL"],
@@ -381,11 +384,11 @@ export const translations = {
       ],
     },
     contact: {
-      title: "Hazır mısınız?",
+      title: "Birlikte çalışalım",
       subtitle: "Projeleriniz veya işbirliği için benimle iletişime geçebilirsiniz.",
       location: "İstanbul, Kocaeli",
       eyebrow: "İletişim",
-      formTitle: "Bir mesaj bırakın",
+      formTitle: "E-posta ile ulaşın",
       formHint: "Dönüşler e-posta veya LinkedIn üzerinden.",
       send: "E-posta gönder",
       points: [
@@ -396,6 +399,12 @@ export const translations = {
     },
     footer: {
       rights: "Tüm hakları saklıdır.",
+    },
+    a11y: {
+      skipToContent: "İçeriğe atla",
+      openMenu: "Menüyü aç",
+      closeMenu: "Menüyü kapat",
+      newTab: "(yeni sekmede açılır)",
     },
     meta: {
       title: "Süleyman Gülter | Software Engineer",
@@ -715,18 +724,21 @@ export const translations = {
           github: null,
         },
         {
-          title: "Banking App — Full-Stack Web Application",
-          description:
-            "Banking workflows with a Node.js/Express and TypeScript API, a React dashboard and a TypeORM/PostgreSQL data layer. Redis for refresh-token storage and rate limiting, JWT security, Docker orchestration.",
-          tech: ["Node.js", "TypeScript", "React", "PostgreSQL", "Redis"],
-          github: null,
-        },
-        {
           title: "Borsa MCP Assistant — MCP Server for Portfolio Tracking",
           description:
             "A Python/FastMCP server exposing portfolio tools. yfinance and TEFAS for market data, SQLite for watchlists and history, Gemini for analysis; scheduled SMTP/Telegram alerts and a FastAPI REST interface.",
           tech: ["Python", "FastMCP", "FastAPI", "SQLite", "Gemini"],
           github: "https://github.com/suleymanngulter/borsa-mcp-asistani",
+        },
+      ],
+      othersTitle: "Other projects",
+      others: [
+        {
+          title: "Banking App — Full-Stack Web Application",
+          description:
+            "Banking workflows with a Node.js/Express and TypeScript API, a React dashboard and a TypeORM/PostgreSQL data layer. Redis for refresh-token storage and rate limiting, JWT security, Docker orchestration.",
+          tech: ["Node.js", "TypeScript", "React", "PostgreSQL", "Redis"],
+          github: null,
         },
         {
           title: "Library Management System — Web Platform with Recommendations",
@@ -780,12 +792,12 @@ export const translations = {
       ],
     },
     contact: {
-      title: "Ready to ship together?",
+      title: "Let's work together",
       subtitle:
         "Feel free to reach out for projects or collaboration opportunities.",
       location: "Istanbul, Kocaeli",
-      eyebrow: "Get started",
-      formTitle: "Create a conversation",
+      eyebrow: "Contact",
+      formTitle: "Reach out by email",
       formHint: "I reply via email or LinkedIn.",
       send: "Send email",
       points: [
@@ -796,6 +808,12 @@ export const translations = {
     },
     footer: {
       rights: "All rights reserved.",
+    },
+    a11y: {
+      skipToContent: "Skip to content",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      newTab: "(opens in a new tab)",
     },
     meta: {
       title: "Süleyman Gülter | Software Engineer",
