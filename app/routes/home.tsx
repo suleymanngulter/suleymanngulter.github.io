@@ -15,6 +15,7 @@ import {
   jsonLd,
   pageUrl,
 } from "../site";
+import { BorderBeam } from "../motion/BorderBeam";
 import { CameraJourney } from "../motion/CameraJourney";
 import { ScrollText } from "../motion/ScrollText";
 import { startSmoothScroll } from "../motion/scroll";
@@ -279,6 +280,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
         <CameraJourney
           chapters={[...t.journey.chapters]}
           scrollHint={t.journey.scrollHint}
+          searchMap={t.journey.searchMap}
           hero={
             <>
               <p className="sp-eyebrow mb-6">{t.hero.hello}</p>
@@ -286,7 +288,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
               <p className="sp-lead mx-auto mb-10">{t.hero.tagline}</p>
               <div className="sp-cta-row">
                 <a href="#projeler" className="sp-btn sp-btn-primary">
-                  {t.hero.viewProjects} →
+                  {t.hero.viewProjects}
                 </a>
                 <a href="#iletisim" className="sp-btn sp-btn-ghost">
                   {t.hero.getInTouch}
@@ -352,6 +354,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
           <ul className="sp-grid md:grid-cols-3">
             {t.education.items.map((edu) => (
               <li key={edu.school} className="sp-card">
+                <BorderBeam seed={edu.school} />
                 <h3 className="sp-h4 mb-4">{edu.school}</h3>
                 <p className="sp-caption mb-6">{formatDateRange(lang, edu.dateRange)}</p>
                 {edu.program && <p className="sp-body mb-4">{edu.program}</p>}
@@ -372,6 +375,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
           <ul className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.experience.items.map((exp) => (
               <li key={exp.title + formatDateRange(lang, exp.dateRange)} className="sp-card flex flex-col">
+                <BorderBeam seed={exp.title + exp.org} />
                 <p className="sp-quote" aria-hidden>
                   ”
                 </p>
@@ -383,7 +387,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
                 </ul>
                 <p className="mt-8 text-sm text-[var(--text)]">
                   {exp.org}
-                  <span className="sp-caption"> · {formatDateRange(lang, exp.dateRange)}</span>
+                  <span className="sp-caption">, {formatDateRange(lang, exp.dateRange)}</span>
                 </p>
                 {exp.link && (
                   <a href={exp.link} target="_blank" rel="noreferrer" className="sp-link mt-4">
@@ -401,6 +405,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
           <div className="sp-grid md:grid-cols-2">
             {t.skills.categories.map((category) => (
               <div key={category.name} className="sp-card">
+                <BorderBeam seed={category.name} />
                 <h3 className="sp-h4">{category.name}</h3>
                 <ul className="grid gap-4 sm:grid-cols-2">
                   {category.items.map((skill) => (
@@ -421,10 +426,11 @@ export function Portfolio({ lang }: { lang: Locale }) {
           <div className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.openSource.items.map((item) => (
               <article key={item.number} className="sp-card flex flex-col">
+                <BorderBeam seed={`${item.repo}#${item.number}`} />
                 <span className="sp-badge mb-6">{t.openSource.label}</span>
                 <h3 className="sp-h4">{item.title}</h3>
                 <p className="sp-caption mb-4">
-                  {item.repo} · {formatDateRange(lang, item.date)}
+                  {item.repo}, {formatDateRange(lang, item.date)}
                 </p>
                 <p className="sp-body flex-1">{item.description}</p>
                 <ul className="mt-8 flex flex-col gap-3">
@@ -436,7 +442,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
                   ))}
                 </ul>
                 <a href={item.url} target="_blank" rel="noreferrer" className="sp-btn sp-btn-ghost mt-8 w-full">
-                  {t.openSource.viewPr} #{item.number} →
+                  {t.openSource.viewPr} #{item.number}
                 </a>
               </article>
             ))}
@@ -444,6 +450,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
               const href = project.github ?? null;
               return (
                 <article key={project.title} className="sp-card flex flex-col">
+                  <BorderBeam seed={project.title} />
                   <h3 className="sp-h4">{project.title}</h3>
                   <p className="sp-body flex-1">{project.description}</p>
                   <ul className="mt-8 flex flex-col gap-3">
@@ -456,7 +463,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
                   </ul>
                   {href && (
                     <a href={href} target="_blank" rel="noreferrer" className="sp-btn sp-btn-ghost mt-8 w-full">
-                      {t.projects.viewOnGitHub} →
+                      {t.projects.viewOnGitHub}
                     </a>
                   )}
                 </article>
@@ -481,18 +488,19 @@ export function Portfolio({ lang }: { lang: Locale }) {
               </ul>
             </div>
             <div className="sp-card">
+              <BorderBeam seed="contact" />
               <h3 className="sp-h4">{t.contact.formTitle}</h3>
               <p className="sp-body mb-8">{t.contact.formHint}</p>
               <div className="flex flex-col gap-6">
                 <div>
                   <span className="sp-label">{lang === "tr" ? "E-posta" : "Work email"}</span>
-                  <a href="mailto:suleymangulter2@gmail.com" className="sp-field break-all">
+                  <a href="mailto:suleymangulter2@gmail.com" className="sp-field sp-field-email">
                     <MailIcon className="h-5 w-5 shrink-0 text-[var(--primary)]" />
                     suleymangulter2@gmail.com
                   </a>
                 </div>
                 <a href="mailto:suleymangulter2@gmail.com" className="sp-btn sp-btn-primary w-full">
-                  {t.contact.send} →
+                  {t.contact.send}
                 </a>
                 <div className="sp-social-links">
                   <a href="https://github.com/suleymanngulter/" target="_blank" rel="noreferrer" className="sp-social-link">

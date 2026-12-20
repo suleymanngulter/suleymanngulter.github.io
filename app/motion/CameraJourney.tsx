@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type R
 import { clamp01, onScrollFrame } from "./scroll";
 
 const loadScene = () => import("./JourneyScene");
+
+export type SearchMap = { query: string; near: readonly string[] };
 const JourneyScene = lazy(loadScene);
 
 /** <head>'deki script 3D'ye karar verdiyse (html.journey-3d). */
@@ -27,10 +29,12 @@ export function CameraJourney({
   hero,
   chapters,
   scrollHint,
+  searchMap,
 }: {
   hero: ReactNode;
   chapters: Chapter[];
   scrollHint: string;
+  searchMap: SearchMap;
 }) {
   const section = useRef<HTMLElement>(null);
   const sticky = useRef<HTMLDivElement>(null);
@@ -86,7 +90,7 @@ export function CameraJourney({
       <div ref={sticky} className="sp-journey-sticky">
         {enabled && (
           <Suspense fallback={null}>
-            <JourneyScene progress={progress} active={active} eventSource={sticky} />
+            <JourneyScene progress={progress} active={active} eventSource={sticky} searchMap={searchMap} chapters={chapters.length} />
           </Suspense>
         )}
         <div ref={(n) => void (layers.current[0] = n)} className="sp-journey-layer sp-hero sp-container">

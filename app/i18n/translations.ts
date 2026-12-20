@@ -17,12 +17,13 @@ export const translations = {
     hero: {
       hello: "Merhaba, ben",
       tagline:
-        "Yazılım Mühendisi · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
+        "Yazılım mühendisi: Node.js, TypeScript, NestJS, PostgreSQL ve AI & Search",
       viewProjects: "Projeleri Gör",
       getInTouch: "İletişime Geç",
     },
     journey: {
       scrollHint: "Kaydır",
+      searchMap: { query: "kırmızı", near: ["elma", "araba", "çilek"] },
       chapters: [
         {
           index: "01 — Backend",
@@ -42,10 +43,15 @@ export const translations = {
         {
           index: "04 — Kalite",
           title: "Test ve yayına alma",
-          text: "Unit ve integration testleriyle doğrulanan, Docker ile yayına alınan servisler.",
+          text: "Unit ve integration testleri GitHub Actions'ta her push'ta çalışır; testten geçmeyen kod yayına çıkmaz.",
         },
         {
-          index: "05 — Açık kaynak",
+          index: "05 — Docker",
+          title: "Konteynerler",
+          text: "Servislerimizi Docker konteynerleri olarak paketleyip yayına alıyoruz; geliştirmede, testte ve canlıda aynı imaj çalışıyor.",
+        },
+        {
+          index: "06 — Açık kaynak",
           title: "İncelenmiş kod",
           text: "Açık kaynak projelere katkılar; yapay zekâ araçlarıyla üretilen kodu yayına almadan önce tasarım, test ve davranış açısından inceleme.",
         },
@@ -409,12 +415,13 @@ export const translations = {
     hero: {
       hello: "Hi, I'm",
       tagline:
-        "Software Engineer · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
+        "Software engineer: Node.js, TypeScript, NestJS, PostgreSQL and AI & Search",
       viewProjects: "View Projects",
       getInTouch: "Get in Touch",
     },
     journey: {
       scrollHint: "Scroll",
+      searchMap: { query: "red", near: ["apple", "car", "strawberry"] },
       chapters: [
         {
           index: "01 — Backend",
@@ -434,10 +441,15 @@ export const translations = {
         {
           index: "04 — Quality",
           title: "Testing and delivery",
-          text: "Services verified with unit and integration tests and shipped with Docker.",
+          text: "Unit and integration tests run on every push in GitHub Actions; code that fails them never ships.",
         },
         {
-          index: "05 — Open source",
+          index: "05 — Docker",
+          title: "Containers",
+          text: "We package and ship our services as Docker containers; the same image runs in development, testing and production.",
+        },
+        {
+          index: "06 — Open source",
           title: "Reviewed code",
           text: "Contributions to open source projects; AI-generated code reviewed for design, tests and behavior before it ships.",
         },

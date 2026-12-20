@@ -76,6 +76,20 @@
   --glint: rgb(255 255 255 / 80%);
   --nav-h: 72px;
   --content-max: 1280px;
+  --font-body: "Space Mono", ui-monospace, monospace;
+  --surface-sunk: #e9e6df;
+  --signal: #3ddc84;
+  --shadow-card: rgb(17 16 14 / 7%);
+  --mask-ink: #000;
+  --logo-s: #2fd46a;
+  --logo-s-hi: #8affb0;
+  --logo-s-mid: #1db954;
+  --logo-s-lo: #0f7a38;
+  --logo-s-depth: #0c4a24;
+  --logo-g: #b8b4ae;
+  --logo-g-hi: #eceae6;
+  --logo-g-mid: #9c9892;
+  --logo-g-lo: #6f6c67;
 }
 
 @media (min-width: 768px) {
@@ -99,9 +113,10 @@ html {
 
 html,
 body {
+  overflow-x: clip;
   background-color: var(--surface);
   color: var(--text);
-  font-family: "Space Mono", ui-monospace, monospace;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
   @apply antialiased;
@@ -294,29 +309,29 @@ video {
 }
 
 .sp-3d-letter-s .sp-3d-face {
-  color: #2fd46a;
-  background: linear-gradient(165deg, #8affb0 12%, #1db954 46%, #0f7a38 100%);
+  color: var(--logo-s);
+  background: linear-gradient(165deg, var(--logo-s-hi) 12%, var(--logo-s-mid) 46%, var(--logo-s-lo) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .sp-3d-letter-s .sp-3d-layer {
-  color: #0c4a24;
-  -webkit-text-fill-color: #0c4a24;
+  color: var(--logo-s-depth);
+  -webkit-text-fill-color: var(--logo-s-depth);
 }
 
 .sp-3d-letter-g .sp-3d-face {
-  color: #b8b4ae;
-  background: linear-gradient(165deg, #eceae6 10%, #9c9892 48%, #6f6c67 100%);
+  color: var(--logo-g);
+  background: linear-gradient(165deg, var(--logo-g-hi) 10%, var(--logo-g-mid) 48%, var(--logo-g-lo) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .sp-3d-letter-g .sp-3d-layer {
-  color: #13612f;
-  -webkit-text-fill-color: #13612f;
+  color: var(--primary);
+  -webkit-text-fill-color: var(--primary);
 }
 
 @media (min-width: 768px) {
@@ -498,6 +513,20 @@ video {
   border-color: var(--text-muted);
 }
 
+.sp-btn:active,
+.sp-btn-text:active,
+.sp-btn-icon:active,
+.sp-nav-link:active,
+.sp-social-link:active,
+.sp-field:active {
+  transform: translateY(1px);
+}
+
+.sp-field-email {
+  font-size: clamp(0.75rem, 3.4vw, 1rem);
+  white-space: nowrap;
+}
+
 .sp-card {
   position: relative;
   border-radius: var(--radius-md);
@@ -515,7 +544,7 @@ video {
 .sp-card:hover {
   z-index: 1;
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgb(17 16 14 / 7%);
+  box-shadow: 0 10px 22px var(--shadow-card);
   border-color: color-mix(in srgb, var(--border) 70%, var(--text-muted));
 }
 
@@ -752,7 +781,7 @@ html.lenis {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(120% 80% at 50% 110%, #e9e6df 0%, var(--surface) 60%);
+  background: radial-gradient(120% 80% at 50% 110%, var(--surface-sunk) 0%, var(--surface) 60%);
 }
 
 .journey-3d .sp-journey-layer {
@@ -877,4 +906,50 @@ html.lenis {
 
 .st-fade {
   transform-origin: 0% 50%;
+}
+
+/* ---------- Kart kenarında dolaşan ışık hüzmesi (app/motion/BorderBeam.tsx, Magic UI'dan) ---------- */
+.sp-beam {
+  position: absolute;
+  inset: -1px; /* kartın 1px kenarlığının tam üstü */
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Yalnızca kenarlık halkası görünsün: iç kısım maskelenir. */
+  mask:
+    linear-gradient(var(--mask-ink) 0 0) padding-box,
+    linear-gradient(var(--mask-ink) 0 0) border-box;
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.sp-beam-light {
+  position: absolute;
+  width: var(--beam-size);
+  aspect-ratio: 1;
+  offset-path: rect(0 auto auto 0 round var(--beam-size));
+  background: linear-gradient(to left, var(--signal), var(--primary), transparent);
+  animation: sp-beam linear infinite;
+}
+
+@keyframes sp-beam {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* offset-path: rect() desteklemeyen tarayıcıda hüzme köşede takılı kalmasın. */
+@supports not (offset-path: rect(0 auto auto 0)) {
+  .sp-beam {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-beam {
+    display: none;
+  }
 }

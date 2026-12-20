@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame, useThree, type ThreeElements } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
+import type { SearchMap } from "./CameraJourney";
+import { clamp01 } from "./scroll";
 
 /*
  * Scroll'a bağlı kamera yolculuğu. Teknik pmndrs/examples "camera-scroll"
@@ -19,15 +21,16 @@ const SURFACE = "#f4f2ee";
 const SCHEMA_AT = new THREE.Vector3(-1.9, 0.2, 0); //    01 Backend (JSON Schema)
 const DB_AT = new THREE.Vector3(3.0, -0.4, -11); //       02 Veri ve kuyruklar
 const CLOUD_AT = new THREE.Vector3(-2.4, 0.3, -22); //   03 AI & Search
-const BOXES_AT = new THREE.Vector3(2.8, 0, -33); //       04 Test ve Docker
-const RINGS_AT = new THREE.Vector3(-2.1, 0.2, -44); //   05 Açık kaynak
+const BOXES_AT = new THREE.Vector3(2.8, 0, -33); //       04 Test ve yayına alma
+const DOCKER_AT = new THREE.Vector3(-1.75, -0.3, -44); // 05 Docker
+const RINGS_AT = new THREE.Vector3(2.8, 0.2, -55); //   06 Açık kaynak
 
 /**
  * Kamera kadrajları. `hold` aralığında kamera o kadrajda (hafifçe ilerleyerek) durur,
  * aralar yumuşak geçişle gezilir. `frame` geniş ekrandaki bakış noktası; dikey ekranda
  * kamera nesnenin kendisine (`focus`) bakar ve biraz geri çekilir.
  */
-const TARGETS = [SCHEMA_AT, DB_AT, CLOUD_AT, BOXES_AT, RINGS_AT];
+const TARGETS = [SCHEMA_AT, DB_AT, CLOUD_AT, BOXES_AT, DOCKER_AT, RINGS_AT];
 const N = TARGETS.length + 1;
 const SHOTS = [
   {
@@ -185,7 +188,7 @@ const SCHEMA_SNIPPET: Snippet = {
   ],
 };
 
-/** 04 Test ve Docker bölümü: test dosyası, terminaldeki sonucu ve Dockerfile. */
+/** 04 Test ve yayına alma bölümü: test dosyası, terminaldeki sonucu ve Dockerfile. */
 const TEST_SNIPPET: Snippet = {
   title: "auth.service.spec.ts",
   lines: [
@@ -444,7 +447,75 @@ function DataLayer() {
 
 /* ---------- 03 AI & Search: embedding uzayı ---------- */
 
-function VectorCloud() {
+const RED = "#c2412d";
+const NEAR_RADIUS = 0.8;
+const LABEL_SCALE: [number, number, number] = [0.95, 0.24, 1];
+
+/** Haritada etiketli bir nokta: küre + kameraya dönük etiket. */
+function MapPoint({
+  at,
+  text,
+  color,
+  pill,
+  textColor,
+}: {
+  at: THREE.Vector3;
+  text: string;
+  color: THREE.ColorRepresentation;
+  pill: { bg: string; border?: string };
+  textColor: string;
+}) {
+  const label = useLabel(text, textColor, pill);
+  return (
+    <group position={at}>
+      <mesh>
+        <sphereGeometry args={[0.075, 20, 20]} />
+        <meshStandardMaterial color={color} roughness={0.3} />
+      </mesh>
+      <sprite position={[0, 0.22, 0]} scale={LABEL_SCALE} renderOrder={10}>
+        <spriteMaterial map={label} transparent depthTest={false} toneMapped={false} />
+      </sprite>
+    </group>
+  );
+}
+
+/** "kırmızı" sorgusu: anlamca yakın olanlar (elma, araba, çilek) sorgunun yeşil komşuluğunda. */
+function SearchExample({ map }: { map: SearchMap }) {
+  const root = useRef<THREE.Group>(null);
+  const camera = useThree((state) => state.camera);
+  const query = useMemo(() => new THREE.Vector3(0, 0, 0), []);
+  const near = useMemo(
+    () => [new THREE.Vector3(-0.65, -0.2, 0.3), new THREE.Vector3(0.65, -0.2, 0.3), new THREE.Vector3(0, -0.68, 0.25)],
+    [],
+  );
+  const queryLabel = useLabel(map.query, "#ffffff", { bg: "#13612f" });
+  // Etiketler her zaman en üstte çizilir; bu yüzden kamera 02'nin nesnelerini geçtikten sonra belirirler,
+  // önceki bölümün nesnelerinin üstüne binmezler.
+  useFrame(() => {
+    const group = root.current;
+    if (!group) return;
+    const opacity = clamp01(DB_AT.z + 0.5 - camera.position.z);
+    group.visible = opacity > 0;
+    group.traverse((o) => {
+      if (o instanceof THREE.Sprite) o.material.opacity = opacity;
+    });
+  });
+  return (
+    <group ref={root}>
+      <sprite position={[0, 0.34, 0]} scale={[0.9, 0.225, 1]} renderOrder={11}>
+        <spriteMaterial map={queryLabel} transparent depthTest={false} toneMapped={false} />
+      </sprite>
+      {near.map((p, i) => (
+        <group key={i}>
+          <Segment from={query} to={p} />
+          <MapPoint at={p} text={map.near[i] ?? ""} color={RED} textColor="#13612f" pill={{ bg: "#ffffff", border: "#3ddc84" }} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
+function VectorCloud({ map }: { map: SearchMap }) {
   const COUNT = 260;
   const mesh = useRef<THREE.InstancedMesh>(null);
   const { points, colors } = useMemo(() => {
@@ -457,7 +528,7 @@ function VectorCloud() {
       const phi = Math.acos(2 * rand() - 1);
       pts.push(new THREE.Vector3(r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta)));
       // Sorgu vektörüne en yakın komşular yeşil.
-      (pts[i].length() < 0.55 ? GREEN : INK).toArray(cols, i * 3);
+      (pts[i].length() < NEAR_RADIUS ? GREEN : INK).toArray(cols, i * 3);
     }
     return { points: pts, colors: cols };
   }, []);
@@ -468,12 +539,11 @@ function VectorCloud() {
     const t = state.clock.elapsedTime;
     points.forEach((p, i) => {
       dummy.position.set(p.x, p.y + Math.sin(t * 0.6 + i) * 0.04, p.z);
-      dummy.scale.setScalar(p.length() < 0.55 ? 0.06 : 0.035);
+      dummy.scale.setScalar(p.length() < NEAR_RADIUS ? 0.06 : 0.035);
       dummy.updateMatrix();
       mesh.current!.setMatrixAt(i, dummy.matrix);
     });
     mesh.current.instanceMatrix.needsUpdate = true;
-    mesh.current.rotation.y = t * 0.05;
   });
 
   return (
@@ -488,24 +558,172 @@ function VectorCloud() {
         <octahedronGeometry args={[0.18, 0]} />
         <meshStandardMaterial color={GREEN} emissive={GREEN} emissiveIntensity={0.4} roughness={0.2} />
       </mesh>
+      <SearchExample map={map} />
     </group>
   );
 }
 
-/* ---------- 04 Test ve Docker: test dosyası → terminalde geçen testler → Dockerfile ---------- */
+/* ---------- 04 Test ve yayına alma: test dosyası → geçen testler → Dockerfile ---------- */
+
+/** Yatay CI pipeline: aşama kartları soldan sağa sırayla çalışır ve geçer; aynı aşamadaki işler birlikte koşar. */
+const PIPELINE: { stage: string; jobs: string[] }[] = [
+  { stage: "build", jobs: ["npm ci", "npm run build"] },
+  { stage: "test", jobs: ["unit tests", "integration"] },
+  { stage: "docker", jobs: ["docker build"] },
+  { stage: "deploy", jobs: ["deploy"] },
+];
+const PIPE_W = 1600;
+const PIPE_H = 270;
+const STAGE_SECONDS = 1.4;
+const PIPE_CYCLE = PIPELINE.length * STAGE_SECONDS + 2.2; // sonda hepsi yeşil bekler
+
+type JobState = "pending" | "running" | "passed";
+
+function drawStatus(ctx: CanvasRenderingContext2D, x: number, y: number, state: JobState) {
+  const r = 22;
+  if (state === "passed") {
+    ctx.fillStyle = "#13612f";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(x - 10, y + 1);
+    ctx.lineTo(x - 3, y + 8);
+    ctx.lineTo(x + 11, y - 8);
+    ctx.stroke();
+  } else if (state === "running") {
+    ctx.strokeStyle = "#dcd9d3";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(x, y, r - 3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#3ddc84";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(x, y, r - 3, -Math.PI / 2, Math.PI);
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = "#cfccc5";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(x, y, r - 3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#cfccc5";
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** current: çalışan aşamanın sırası (PIPELINE.length = hepsi geçti). */
+function drawPipeline(canvas: HTMLCanvasElement, current: number) {
+  const ctx = canvas.getContext("2d")!;
+  ctx.clearRect(0, 0, PIPE_W, PIPE_H);
+  const cardW = 340;
+  const gap = 60;
+  const x0 = 30;
+  const y0 = 20;
+  const titleY = y0 + 50;
+  PIPELINE.forEach(({ stage, jobs }, i) => {
+    const x = x0 + i * (cardW + gap);
+    const h = 84 + jobs.length * 66;
+    const state: JobState = i < current ? "passed" : i === current ? "running" : "pending";
+    // Önceki karttan gelen bağlantı çizgisi
+    if (i > 0) {
+      ctx.strokeStyle = i <= current ? "#3ddc84" : "#dcd9d3";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "butt";
+      ctx.beginPath();
+      ctx.moveTo(x - gap, titleY);
+      ctx.lineTo(x, titleY);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = state === "running" ? "#3ddc84" : "#dcd9d3";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(x, y0, cardW, h, 22);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#11100e";
+    ctx.font = `700 36px ${FONT}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(stage, x + 28, titleY);
+    jobs.forEach((job, j) => {
+      const y = y0 + 118 + j * 66;
+      drawStatus(ctx, x + 50, y, state);
+      ctx.fillStyle = state === "pending" ? "#8a877f" : "#11100e";
+      ctx.font = `400 28px ${FONT}`;
+      ctx.fillText(job, x + 90, y + 1);
+    });
+  });
+}
+
+function PipelineBoard({ width = 3.4, ...props }: ThreeElements["group"] & { width?: number }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = PIPE_W;
+    canvas.height = PIPE_H;
+    drawPipeline(canvas, 0);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }, []);
+  const drawn = useRef(-1);
+
+  useEffect(() => {
+    let live = true;
+    document.fonts.load(`700 36px ${FONT}`).then(() => {
+      if (live) drawn.current = -1; // bir sonraki karede yeni fontla yeniden çiz
+    });
+    return () => {
+      live = false;
+      texture.dispose();
+    };
+  }, [texture]);
+
+  // Yalnızca durum değişince yeniden çiz (her karede değil).
+  useFrame((state) => {
+    const t = state.clock.elapsedTime % PIPE_CYCLE;
+    const current = Math.min(PIPELINE.length, Math.floor(t / STAGE_SECONDS));
+    if (current === drawn.current) return;
+    drawn.current = current;
+    drawPipeline(texture.image as HTMLCanvasElement, current);
+    texture.needsUpdate = true;
+  });
+
+  return (
+    <group {...props}>
+      <Float speed={1} rotationIntensity={0.08} floatIntensity={0.3}>
+        <mesh>
+          <planeGeometry args={[width, (width * PIPE_H) / PIPE_W]} />
+          <meshBasicMaterial map={texture} transparent toneMapped={false} side={THREE.DoubleSide} />
+        </mesh>
+      </Float>
+    </group>
+  );
+}
 
 function TestAndDocker() {
   const portrait = useThree((state) => state.viewport.aspect < 0.9);
   return (
     <group position={BOXES_AT} scale={portrait ? 0.72 : 1}>
-      <CodePanel snippet={TEST_SNIPPET} width={2.3} position={[-0.5, 1.2, -0.2]} rotation={[0, -0.15, 0]} />
-      <CodePanel snippet={DOCKER_SNIPPET} width={1.9} position={[0.8, 0.1, -0.5]} rotation={[0, -0.18, 0]} />
-      <CodePanel snippet={TEST_RUN_SNIPPET} width={2.1} position={[-0.8, -1.05, 0.4]} rotation={[0, -0.12, 0]} />
+      {/* Üstte yatay CI pipeline, altında test dosyası, Dockerfile ve terminal. */}
+      <PipelineBoard width={3.1} position={[-0.15, 1.45, 0.2]} rotation={[0, -0.1, 0]} />
+      <CodePanel snippet={TEST_SNIPPET} width={1.7} position={[-0.95, 0.1, 0]} rotation={[0, -0.1, 0]} />
+      <CodePanel snippet={DOCKER_SNIPPET} width={1.35} position={[0.75, 0.28, -0.3]} rotation={[0, -0.14, 0]} />
+      <CodePanel snippet={TEST_RUN_SNIPPET} width={1.6} position={[0.3, -1.12, 0.25]} rotation={[0, -0.1, 0]} />
     </group>
   );
 }
 
-/* ---------- 05 Açık kaynak: birbirine bağlı halkalar ---------- */
+/* ---------- 06 Açık kaynak: birbirine bağlı halkalar ---------- */
 
 function Ring(props: ThreeElements["mesh"] & { accent?: boolean }) {
   const { accent, ...rest } = props;
@@ -532,13 +750,169 @@ function LinkedRings() {
   );
 }
 
+/* ---------- 05 Docker: host üzerinde etiketli konteynerler ve aralarındaki ağ ---------- */
+
+function useLabel(text: string, color: string, pill?: { bg: string; border?: string }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 128;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }, []);
+  useEffect(() => {
+    let live = true;
+    const draw = () => {
+      const canvas = texture.image as HTMLCanvasElement;
+      const ctx = canvas.getContext("2d")!;
+      ctx.clearRect(0, 0, 512, 128);
+      ctx.font = `700 ${pill ? 50 : 64}px ${FONT}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (pill) {
+        const w = Math.min(500, ctx.measureText(text).width + 56);
+        ctx.beginPath();
+        ctx.roundRect(256 - w / 2, 22, w, 84, 42);
+        ctx.fillStyle = pill.bg;
+        ctx.fill();
+        if (pill.border) {
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = pill.border;
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(text, 256, 66);
+      texture.needsUpdate = true;
+    };
+    draw();
+    document.fonts.load(`700 64px ${FONT}`).then(() => live && draw());
+    return () => {
+      live = false;
+    };
+  }, [texture, text, color, pill?.bg, pill?.border]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return texture;
+}
+
+const BOX = { w: 1.15, h: 0.55, d: 0.6 };
+
+function Container({ name, position, accent }: { name: string; position: [number, number, number]; accent?: boolean }) {
+  const base = accent ? GREEN : INK;
+  const { material, handlers } = useHoverTint(base);
+  const label = useLabel(name, "#ffffff");
+  const ribs = [-0.42, -0.21, 0, 0.21, 0.42];
+  return (
+    <group position={position}>
+      <mesh {...handlers}>
+        <boxGeometry args={[BOX.w, BOX.h, BOX.d]} />
+        <meshStandardMaterial ref={material} color={base} roughness={0.45} metalness={0.15} />
+      </mesh>
+      {/* Konteyner nervürleri (ön ve arka yüz) */}
+      {ribs.map((x) =>
+        [1, -1].map((side) => (
+          <mesh key={`${x}${side}`} position={[x, 0, (side * BOX.d) / 2]}>
+            <boxGeometry args={[0.035, BOX.h * 0.86, 0.03]} />
+            <meshStandardMaterial color={accent ? "#0e4a24" : "#2a2925"} roughness={0.5} />
+          </mesh>
+        )),
+      )}
+      {/* Üst yüzde servis adı */}
+      <mesh position={[0, BOX.h / 2 + 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.0, 0.25]} />
+        <meshBasicMaterial map={label} transparent toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/** İki nokta arasında ince bir hat. (drei Line sise uymadığı için uzaktan da görünüyordu; mesh sise uyar.) */
+function Segment({ from, to, color = "#13612f" }: { from: THREE.Vector3; to: THREE.Vector3; color?: string }) {
+  const { position, quaternion, length } = useMemo(() => {
+    const dir = to.clone().sub(from);
+    return {
+      position: from.clone().add(to).multiplyScalar(0.5),
+      quaternion: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()),
+      length: dir.length(),
+    };
+  }, [from, to]);
+  return (
+    <mesh position={position} quaternion={quaternion}>
+      <cylinderGeometry args={[0.012, 0.012, length, 8]} />
+      <meshBasicMaterial color={color} />
+    </mesh>
+  );
+}
+
+/** api'den diğer servislere giden bağlantılar ve üzerlerinde akan istekler. */
+function Network({ from, to }: { from: THREE.Vector3; to: THREE.Vector3[] }) {
+  const pulses = useRef<(THREE.Mesh | null)[]>([]);
+  useFrame((state) => {
+    const t = state.clock.elapsedTime * 0.55;
+    pulses.current.forEach((m, i) => {
+      if (!m) return;
+      const u = (t + i / to.length) % 1;
+      m.position.lerpVectors(from, to[i], u);
+      m.scale.setScalar(Math.min(1, u * 8, (1 - u) * 8));
+    });
+  });
+  return (
+    <>
+      {to.map((p, i) => (
+        <Segment key={i} from={from} to={p} />
+      ))}
+      {to.map((_, i) => (
+        <mesh key={i} ref={(m) => void (pulses.current[i] = m)}>
+          <sphereGeometry args={[0.045, 16, 16]} />
+          <meshBasicMaterial color={SIGNAL} toneMapped={false} />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
+function DockerHost() {
+  const portrait = useThree((state) => state.viewport.aspect < 0.9);
+  const hostLabel = useLabel("docker host", "#5c5a56");
+  const y = 0.06 + BOX.h / 2;
+  const top = 0.06 + BOX.h + 0.12;
+  const api = new THREE.Vector3(-0.68, top, 0.5);
+  return (
+    <group position={DOCKER_AT} scale={portrait ? 0.72 : 0.8}>
+      <Float speed={1} rotationIntensity={0.12} floatIntensity={0.4}>
+        <group rotation={[0.5, -0.55, 0]}>
+          {/* Host platformu */}
+          <mesh>
+            <boxGeometry args={[3.0, 0.12, 2.1]} />
+            <meshStandardMaterial color="#e9e6df" roughness={0.6} />
+          </mesh>
+          <mesh position={[0, 0.062, 0.86]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[1.0, 0.25]} />
+            <meshBasicMaterial map={hostLabel} transparent toneMapped={false} />
+          </mesh>
+          <Container name="api" position={[-0.68, y, 0.5]} accent />
+          <Container name="worker" position={[0.68, y, 0.5]} />
+          <Container name="postgres" position={[-0.68, y, -0.38]} />
+          <Container name="queue" position={[0.68, y, -0.38]} />
+          <Network
+            from={api}
+            to={[new THREE.Vector3(-0.68, top, -0.38), new THREE.Vector3(0.68, top, -0.38), new THREE.Vector3(0.68, top, 0.5)]}
+          />
+        </group>
+      </Float>
+    </group>
+  );
+}
+
 /** Derinlik hissi için rota boyunca dağılmış küçük gövdeler. */
 function Debris() {
   const items = useMemo(() => {
     const rand = mulberry32(42);
     return Array.from({ length: 44 }, () => ({
       // |x| ≥ 4.6: kamera koridorunun ve bölüm nesnelerinin dışında.
-      position: [(rand() > 0.5 ? 1 : -1) * (4.6 + rand() * 4), (rand() - 0.5) * 7, 10 - rand() * 60] as [number, number, number],
+      position: [(rand() > 0.5 ? 1 : -1) * (4.6 + rand() * 4), (rand() - 0.5) * 7, 10 - rand() * 72] as [number, number, number],
       scale: 0.12 + rand() * 0.3,
       accent: rand() > 0.82,
     }));
@@ -573,11 +947,18 @@ export default function JourneyScene({
   progress,
   active,
   eventSource,
+  searchMap,
+  chapters,
 }: {
   progress: Progress;
   active: boolean;
   eventSource: RefObject<HTMLElement | null>;
+  searchMap: SearchMap;
+  chapters: number;
 }) {
+  if (import.meta.env.DEV && chapters !== TARGETS.length) {
+    console.error(`JourneyScene: ${chapters} metin bölümü var ama sahnede ${TARGETS.length} bölüm nesnesi var.`);
+  }
   // Sahne (ve kod panellerinin fontu) hazır olunca yumuşakça belir; birden "patlamasın".
   const [ready, setReady] = useState(false);
   return (
@@ -608,9 +989,10 @@ export default function JourneyScene({
       <CodeField />
       <SchemaPanel />
       <DataLayer />
-      <VectorCloud />
+      <VectorCloud map={searchMap} />
       <TestAndDocker />
       <LinkedRings />
+      <DockerHost />
       <Debris />
     </Canvas>
   );
