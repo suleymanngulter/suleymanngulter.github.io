@@ -18,6 +18,10 @@ import {
   jsonLd,
   pageUrl,
 } from "../site";
+import { BorderBeam } from "../motion/BorderBeam";
+import { CameraJourney } from "../motion/CameraJourney";
+import { ScrollText } from "../motion/ScrollText";
+import { startSmoothScroll } from "../motion/scroll";
 
 /** Bir dilin <head> etiketleri: canonical, hreflang, Open Graph, Twitter, JSON-LD. */
 export function buildMeta(lang: Locale) {
@@ -63,7 +67,6 @@ const navIds = [
   { href: "#deneyim", key: "experience" as const },
   { href: "#beceriler", key: "skills" as const },
   { href: "#projeler", key: "projects" as const },
-  { href: "#iletisim", key: "contact" as const },
 ];
 
 const sectionIds = navIds.map(({ href }) => href.slice(1));
@@ -209,6 +212,7 @@ function LanguageSwitcher({ lang }: { lang: Locale }) {
       lang={switchTo}
       title={title}
       aria-label={title}
+      preventScrollReset
       className="sp-btn-text"
     >
       {isEnglish ? "TR" : "EN"}
@@ -251,8 +255,9 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
+/** Sayfa portfolio-layout.tsx'te çizilir; bu route yalnızca Türkçe <head> etiketlerini verir. */
 export default function Home() {
-  return <Portfolio lang="tr" />;
+  return null;
 }
 
 /** Portfolyo sayfası. Dil URL'den gelir: "/" Türkçe, "/en" İngilizce. */
@@ -270,6 +275,8 @@ export function Portfolio({ lang }: { lang: Locale }) {
       navigate({ search: "", hash: window.location.hash }, { replace: true });
     }
   }, [searchParams, lang, navigate]);
+
+  useEffect(() => startSmoothScroll(), []);
 
   const t = translations[lang];
   const activeSection = useActiveSection(sectionIds);
@@ -356,24 +363,23 @@ export function Portfolio({ lang }: { lang: Locale }) {
       </header>
 
       <main id="icerik" tabIndex={-1} className="outline-none">
-        <section className="sp-hero sp-container">
-          <p className="sp-eyebrow mb-6">{t.hero.hello}</p>
-          <h1 className="sp-h1 max-w-5xl">Süleyman Gülter</h1>
-          <p className="sp-lead mx-auto mb-10">{t.hero.tagline}</p>
-          <div className="sp-cta-row">
-            <a href="#projeler" className="sp-btn sp-btn-primary">
-              {t.hero.viewProjects} →
-            </a>
-            <a href="#iletisim" className="sp-btn sp-btn-ghost">
-              {t.hero.getInTouch}
-            </a>
-          </div>
-        </section>
+        <CameraJourney
+          chapters={[...t.journey.chapters]}
+          scrollHint={t.journey.scrollHint}
+          searchMap={t.journey.searchMap}
+          hero={
+            <>
+              <p className="sp-eyebrow mb-6">{t.hero.hello}</p>
+              <h1 className="sp-h1 max-w-5xl">Süleyman Gülter</h1>
+              <p className="sp-lead mx-auto">{t.hero.tagline}</p>
+            </>
+          }
+        />
 
         <section id="hakkimda" className="sp-section sp-container">
           <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Profil" : "Profile"}</p>
-          <h2 className="sp-h2 mx-auto max-w-3xl text-center">{t.about.title}</h2>
-          <p className="sp-lead mx-auto mb-10 text-center md:mb-16 lg:mb-20">{t.about.text}</p>
+          <ScrollText as="h2" effect="flip" text={t.about.title} className="sp-h2 mx-auto max-w-3xl text-center" />
+          <ScrollText as="p" effect="fade" text={t.about.text} className="sp-lead mx-auto mb-10 text-center md:mb-16 lg:mb-20" />
           <div className="sp-grid md:grid-cols-3">
             <article>
               <span className="sp-icon-ring" aria-hidden>
@@ -423,10 +429,11 @@ export function Portfolio({ lang }: { lang: Locale }) {
 
         <section id="egitim" className="sp-section sp-container">
           <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Eğitim" : "Education"}</p>
-          <h2 className="sp-h2 text-center">{t.education.title}</h2>
+          <ScrollText as="h2" effect="flip" text={t.education.title} className="sp-h2 text-center" />
           <ul className="sp-grid md:grid-cols-3">
             {t.education.items.map((edu) => (
               <li key={edu.school} className="sp-card">
+                <BorderBeam seed={edu.school} />
                 <h3 className="sp-h4 mb-4">{edu.school}</h3>
                 <p className="sp-caption mb-6">{formatDateRange(lang, edu.dateRange)}</p>
                 {edu.program && <p className="sp-body mb-4">{edu.program}</p>}
@@ -443,14 +450,15 @@ export function Portfolio({ lang }: { lang: Locale }) {
 
         <section id="deneyim" className="sp-section sp-container">
           <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Kariyer" : "Career"}</p>
-          <h2 className="sp-h2 text-center">{t.experience.title}</h2>
+          <ScrollText as="h2" effect="flip" text={t.experience.title} className="sp-h2 text-center" />
           <ul className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.experience.items.map((exp) => (
               <li key={exp.title + formatDateRange(lang, exp.dateRange)} className="sp-card flex flex-col">
+                <BorderBeam seed={exp.title + exp.org} />
                 <h3 className="sp-h4 mb-2">{exp.title}</h3>
                 <p className="mb-6 text-sm text-[var(--text)]">
                   {exp.org}
-                  <span className="sp-caption"> · {formatDateRange(lang, exp.dateRange)}</span>
+                  <span className="sp-caption">, {formatDateRange(lang, exp.dateRange)}</span>
                 </p>
                 <ul className="sp-body flex flex-1 list-disc flex-col gap-3 pl-5">
                   {exp.highlights.map((highlight) => (
@@ -469,10 +477,11 @@ export function Portfolio({ lang }: { lang: Locale }) {
 
         <section id="beceriler" className="sp-section sp-container">
           <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Yetkinlik" : "Skills"}</p>
-          <h2 className="sp-h2 text-center">{t.skills.title}</h2>
+          <ScrollText as="h2" effect="flip" text={t.skills.title} className="sp-h2 text-center" />
           <div className="sp-grid md:grid-cols-2">
             {t.skills.categories.map((category) => (
               <div key={category.name} className="sp-card">
+                <BorderBeam seed={category.name} />
                 <h3 className="sp-h4">{category.name}</h3>
                 <TechTags items={category.items} />
               </div>
@@ -482,14 +491,15 @@ export function Portfolio({ lang }: { lang: Locale }) {
 
         <section id="projeler" className="sp-section sp-container">
           <p className="sp-eyebrow mb-4 text-center">{lang === "tr" ? "Projeler" : "Projects"}</p>
-          <h2 className="sp-h2 text-center">{t.projects.title}</h2>
+          <ScrollText as="h2" effect="flip" text={t.projects.title} className="sp-h2 text-center" />
           <div className="sp-grid md:grid-cols-2 lg:grid-cols-3">
             {t.openSource.items.map((item) => (
               <article key={item.number} className="sp-card flex flex-col">
+                <BorderBeam seed={`${item.repo}#${item.number}`} />
                 <span className="sp-badge mb-6">{t.openSource.label}</span>
                 <h3 className="sp-h4">{item.title}</h3>
                 <p className="sp-caption mb-4">
-                  {item.repo} · {formatDateRange(lang, item.date)}
+                  {item.repo}, {formatDateRange(lang, item.date)}
                 </p>
                 <p className="sp-body mb-6 flex-1">{item.description}</p>
                 <TechTags items={item.tech} />
@@ -502,6 +512,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
               const href = project.github ?? null;
               return (
                 <article key={project.title} className="sp-card flex flex-col">
+                  <BorderBeam seed={project.title} />
                   <h3 className="sp-h4">{project.title}</h3>
                   <p className="sp-body mb-6 flex-1">{project.description}</p>
                   <TechTags items={project.tech} />
@@ -545,7 +556,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
           <div className="grid min-w-0 items-start gap-10 md:gap-16 lg:grid-cols-2 lg:gap-24">
             <div>
               <p className="sp-eyebrow mb-4">{t.contact.eyebrow}</p>
-              <h2 className="sp-h2">{t.contact.title}</h2>
+              <ScrollText as="h2" effect="flip" text={t.contact.title} className="sp-h2" />
               <p className="sp-lead mb-10">{t.contact.subtitle}</p>
               <ul className="flex flex-col gap-4">
                 {t.contact.points.map((point) => (
@@ -557,6 +568,7 @@ export function Portfolio({ lang }: { lang: Locale }) {
               </ul>
             </div>
             <div className="sp-card">
+              <BorderBeam seed="contact" />
               <h3 className="sp-h4">{t.contact.formTitle}</h3>
               <p className="sp-body mb-8">{t.contact.formHint}</p>
               <div className="flex flex-col gap-6">

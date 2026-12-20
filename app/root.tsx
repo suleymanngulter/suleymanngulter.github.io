@@ -17,27 +17,39 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/png", href: "/favicon-32.png?v=2", sizes: "32x32" },
   { rel: "icon", type: "image/png", href: "/favicon-48.png?v=2", sizes: "48x48" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap",
-  },
+  // Fontlar kendi sunucumuzdan (public/fonts, OFL): ilk çizimde yedek font → Space Mono kayması olmasın.
+  ...["400-latin", "400-latin-ext", "700-latin", "700-latin-ext"].map((name) => ({
+    rel: "preload",
+    href: `/fonts/space-mono-${name}.woff2`,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous" as const,
+  })),
+  ...["latin", "latin-ext"].map((name) => ({
+    rel: "preload",
+    href: `/fonts/ibm-plex-sans-${name}.woff2`,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous" as const,
+  })),
 ];
+
+/**
+ * 3D yolculuk açılacak mı, sayfa çizilmeden önce karar ver: html'e "journey-3d"
+ * sınıfı eklenir ve CSS ilk karede doğru düzeni kurar (hydration'da zıplama olmaz).
+ */
+const JOURNEY_MODE_SCRIPT = `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var c=document.createElement("canvas");if(c.getContext("webgl2")||c.getContext("webgl"))document.documentElement.classList.add("journey-3d")}catch(e){}})();`;
 
 export function Layout({ children }: { children: React.ReactNode }) {
   // /en ve altı İngilizce, geri kalan her şey Türkçe.
   const { pathname } = useLocation();
   const lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "tr";
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <script dangerouslySetInnerHTML={{ __html: JOURNEY_MODE_SCRIPT }} />
         <Meta />
         <Links />
       </head>

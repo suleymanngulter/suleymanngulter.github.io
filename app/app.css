@@ -1,5 +1,79 @@
 @import "tailwindcss";
 
+/* IBM Plex Sans (SIL OFL 1.1, public/fonts/OFL-IBMPlexSans.txt) — değişken font, kendi sunucumuzdan. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Space Mono (SIL OFL 1.1, public/fonts/OFL.txt) — kendi sunucumuzdan. */
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/space-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/space-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-mono-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-mono-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/space-mono-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/space-mono-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /*
  * TypeUI Spacious — light theme only.
  * Warm off-white surface, forest-green accent, 120px section rhythm.
@@ -22,6 +96,21 @@
   --glint: rgb(255 255 255 / 80%);
   --nav-h: 72px;
   --content-max: 1280px;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Space Mono", ui-monospace, monospace;
+  --surface-sunk: #e9e6df;
+  --signal: #3ddc84;
+  --shadow-card: rgb(17 16 14 / 7%);
+  --mask-ink: #000;
+  --logo-s: #2fd46a;
+  --logo-s-hi: #8affb0;
+  --logo-s-mid: #1db954;
+  --logo-s-lo: #0f7a38;
+  --logo-s-depth: #0c4a24;
+  --logo-g: #b8b4ae;
+  --logo-g-hi: #eceae6;
+  --logo-g-mid: #9c9892;
+  --logo-g-lo: #6f6c67;
 }
 
 @media (min-width: 768px) {
@@ -45,9 +134,10 @@ html {
 
 html,
 body {
+  overflow-x: clip;
   background-color: var(--surface);
   color: var(--text);
-  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
   @apply antialiased;
@@ -97,7 +187,7 @@ video {
 .sp-tag,
 .sp-label,
 .sp-skip-link {
-  font-family: "Space Mono", ui-monospace, monospace;
+  font-family: var(--font-label);
 }
 
 .sp-skip-link {
@@ -279,29 +369,29 @@ video {
 }
 
 .sp-3d-letter-s .sp-3d-face {
-  color: #2fd46a;
-  background: linear-gradient(165deg, #8affb0 12%, #1db954 46%, #0f7a38 100%);
+  color: var(--logo-s);
+  background: linear-gradient(165deg, var(--logo-s-hi) 12%, var(--logo-s-mid) 46%, var(--logo-s-lo) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .sp-3d-letter-s .sp-3d-layer {
-  color: #0c4a24;
-  -webkit-text-fill-color: #0c4a24;
+  color: var(--logo-s-depth);
+  -webkit-text-fill-color: var(--logo-s-depth);
 }
 
 .sp-3d-letter-g .sp-3d-face {
-  color: #b8b4ae;
-  background: linear-gradient(165deg, #eceae6 10%, #9c9892 48%, #6f6c67 100%);
+  color: var(--logo-g);
+  background: linear-gradient(165deg, var(--logo-g-hi) 10%, var(--logo-g-mid) 48%, var(--logo-g-lo) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .sp-3d-letter-g .sp-3d-layer {
-  color: #13612f;
-  -webkit-text-fill-color: #13612f;
+  color: var(--primary);
+  -webkit-text-fill-color: var(--primary);
 }
 
 @media (min-width: 768px) {
@@ -483,6 +573,15 @@ video {
   border-color: var(--text-muted);
 }
 
+.sp-btn:active,
+.sp-btn-text:active,
+.sp-btn-icon:active,
+.sp-nav-link:active,
+.sp-social-link:active,
+.sp-field:active {
+  transform: translateY(1px);
+}
+
 .sp-card {
   position: relative;
   border-radius: var(--radius-md);
@@ -500,7 +599,7 @@ video {
 .sp-card:hover {
   z-index: 1;
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgb(17 16 14 / 7%);
+  box-shadow: 0 10px 22px var(--shadow-card);
   border-color: color-mix(in srgb, var(--border) 70%, var(--text-muted));
 }
 
@@ -684,36 +783,6 @@ video {
   white-space: normal;
 }
 
-.sp-cta-row {
-  display: flex;
-  width: 100%;
-  max-width: min(24rem, 100%);
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.75rem;
-  padding-inline: 0;
-}
-
-.sp-cta-row .sp-btn {
-  width: 100%;
-}
-
-@media (min-width: 480px) {
-  .sp-cta-row {
-    max-width: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .sp-cta-row .sp-btn {
-    width: auto;
-    flex: 0 1 auto;
-  }
-}
-
 .sp-desktop-cta {
   display: none;
 }
@@ -733,6 +802,203 @@ video {
 
   .sp-menu-btn,
   .sp-mobile-panel {
+    display: none;
+  }
+}
+
+/* ---------- Lenis yumuşak kaydırma ---------- */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* ---------- Scroll'a bağlı kamera yolculuğu (app/motion/CameraJourney.tsx) ---------- */
+.sp-journey {
+  position: relative;
+}
+
+/*
+ * 3D düzeni html.journey-3d sınıfına bağlı: sınıf <head>'deki küçük script ile
+ * sayfa çizilmeden önce eklenir, böylece ilk kare ile hydration sonrası aynıdır.
+ * Her bölüm (hero dahil) için 150svh kaydırma.
+ */
+.journey-3d .sp-journey {
+  height: calc(var(--slots) * 150svh);
+}
+
+.journey-3d .sp-journey-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 110%, var(--surface-sunk) 0%, var(--surface) 60%);
+}
+
+.journey-3d .sp-journey-layer {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.sp-journey-layer :where(a, button) {
+  pointer-events: auto;
+}
+
+/* JS bölümlerin opaklığını ayarlayana kadar yalnızca hero görünür. */
+.journey-3d .sp-journey-chapter {
+  opacity: 0;
+  visibility: hidden;
+}
+
+:root:not(.journey-3d) :is(.sp-journey-chapter, .sp-journey-hint, .sp-journey-progress) {
+  display: none;
+}
+
+.sp-journey-chapter {
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+}
+
+.sp-journey-chapter[data-side="right"] {
+  justify-content: flex-end;
+}
+
+.sp-journey-card {
+  max-width: 34rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-md);
+}
+
+.sp-journey-hint {
+  position: absolute;
+  bottom: clamp(4rem, 9vh, 5.5rem);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  animation: sp-hint 2.4s ease-in-out infinite;
+}
+
+@keyframes sp-hint {
+  50% {
+    transform: translateY(6px);
+    opacity: 0.6;
+  }
+}
+
+/* Alt kenarda bölüm sayacı ve ilerleme çubuğu. */
+.sp-journey-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(1rem, 3vh, 1.75rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.sp-journey-counter {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sp-journey-track {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.sp-journey-bar {
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px) {
+  /* Dar ekranda nesne metne yaklaşabilir: okunurluk için hafif zemin. */
+  .sp-journey-card {
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .sp-journey-chapter,
+  .sp-journey-chapter[data-side="right"] {
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* ---------- Scroll'a bağlı tipografi (app/motion/ScrollText.tsx) ---------- */
+.st-flip .st-word {
+  display: inline-block;
+  perspective: 1000px;
+  white-space: nowrap;
+}
+
+.st-flip .st-char {
+  display: inline-block;
+  transform-origin: 50% 0%;
+}
+
+.st-fade {
+  transform-origin: 0% 50%;
+}
+
+/* ---------- Kart kenarında dolaşan ışık hüzmesi (app/motion/BorderBeam.tsx, Magic UI'dan) ---------- */
+.sp-beam {
+  position: absolute;
+  inset: -1px; /* kartın 1px kenarlığının tam üstü */
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Yalnızca kenarlık halkası görünsün: iç kısım maskelenir. */
+  mask:
+    linear-gradient(var(--mask-ink) 0 0) padding-box,
+    linear-gradient(var(--mask-ink) 0 0) border-box;
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.sp-beam-light {
+  position: absolute;
+  width: var(--beam-size);
+  aspect-ratio: 1;
+  offset-path: rect(0 auto auto 0 round var(--beam-size));
+  background: linear-gradient(to left, var(--signal), var(--primary), transparent);
+  animation: sp-beam linear infinite;
+}
+
+@keyframes sp-beam {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* offset-path: rect() desteklemeyen tarayıcıda hüzme köşede takılı kalmasın. */
+@supports not (offset-path: rect(0 auto auto 0)) {
+  .sp-beam {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-beam {
     display: none;
   }
 }

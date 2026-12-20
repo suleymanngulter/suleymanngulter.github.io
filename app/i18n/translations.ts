@@ -17,9 +17,44 @@ export const translations = {
     hero: {
       hello: "Merhaba, ben",
       tagline:
-        "Yazılım Mühendisi · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
-      viewProjects: "Projeleri Gör",
+        "Yazılım mühendisi: Node.js, TypeScript, NestJS, PostgreSQL ve AI & Search",
       getInTouch: "İletişime Geç",
+    },
+    journey: {
+      scrollHint: "Kaydır",
+      searchMap: { query: "kırmızı", near: ["elma", "araba", "çilek"] },
+      chapters: [
+        {
+          index: "01 — Backend",
+          title: "API'ler ve servisler",
+          text: "Node.js, TypeScript ve NestJS ile REST API'ler; Clean Architecture ve mikroservis tasarımı.",
+        },
+        {
+          index: "02 — Veri",
+          title: "Veri katmanı ve kuyruklar",
+          text: "PostgreSQL ve MySQL ile şema tasarımı; kuyruk tabanlı asenkron iş akışları.",
+        },
+        {
+          index: "03 — AI & Search",
+          title: "Anlamla arama",
+          text: "Embedding, pgvector retrieval ve cross-encoder reranking ile arama pipeline'ları.",
+        },
+        {
+          index: "04 — Kalite",
+          title: "Test ve yayına alma",
+          text: "Unit ve integration testleri GitHub Actions'ta her push'ta çalışır; testten geçmeyen kod yayına çıkmaz.",
+        },
+        {
+          index: "05 — Docker",
+          title: "Konteynerler",
+          text: "Servislerimizi Docker konteynerleri olarak paketleyip yayına alıyoruz; geliştirmede, testte ve canlıda aynı imaj çalışıyor.",
+        },
+        {
+          index: "06 — Açık kaynak",
+          title: "İncelenmiş kod",
+          text: "Açık kaynak projelere katkılar; yapay zekâ araçlarıyla üretilen kodu yayına almadan önce tasarım, test ve davranış açısından inceleme.",
+        },
+      ],
     },
     about: {
       title: "Hakkımda",
@@ -388,9 +423,44 @@ export const translations = {
     hero: {
       hello: "Hi, I'm",
       tagline:
-        "Software Engineer · Node.js · TypeScript · NestJS · PostgreSQL · AI & Search",
-      viewProjects: "View Projects",
+        "Software engineer: Node.js, TypeScript, NestJS, PostgreSQL and AI & Search",
       getInTouch: "Get in Touch",
+    },
+    journey: {
+      scrollHint: "Scroll",
+      searchMap: { query: "red", near: ["apple", "car", "strawberry"] },
+      chapters: [
+        {
+          index: "01 — Backend",
+          title: "APIs and services",
+          text: "REST APIs with Node.js, TypeScript and NestJS; clean architecture and microservice design.",
+        },
+        {
+          index: "02 — Data",
+          title: "Data layers and queues",
+          text: "Schema design with PostgreSQL and MySQL; queue-based asynchronous workflows.",
+        },
+        {
+          index: "03 — AI & Search",
+          title: "Search by meaning",
+          text: "Search pipelines with embeddings, pgvector retrieval and cross-encoder reranking.",
+        },
+        {
+          index: "04 — Quality",
+          title: "Testing and delivery",
+          text: "Unit and integration tests run on every push in GitHub Actions; code that fails them never ships.",
+        },
+        {
+          index: "05 — Docker",
+          title: "Containers",
+          text: "We package and ship our services as Docker containers; the same image runs in development, testing and production.",
+        },
+        {
+          index: "06 — Open source",
+          title: "Reviewed code",
+          text: "Contributions to open source projects; AI-generated code reviewed for design, tests and behavior before it ships.",
+        },
+      ],
     },
     about: {
       title: "About",
