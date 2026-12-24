@@ -1,5 +1,6 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { startSlides } from "./slides";
 
 /**
  * Tek bir requestAnimationFrame döngüsü: kayıtlı her öğe her karede kendi
@@ -43,7 +44,11 @@ export function viewportProgress(el: Element, from: number, to: number): number 
 /** Lenis ile yumuşak kaydırma. Hareketi azaltma tercihi açıksa hiç başlamaz. */
 export function startSmoothScroll(): () => void {
   if (prefersReducedMotion()) return () => {};
-  // Çapa bağlantıları: Lenis, html'deki scroll-padding-top'u (sabit menü payı) kendisi uygular.
-  const lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
-  return () => lenis.destroy();
+  // Çapa bağlantılarını slayt modülü yönetir: yapışan bölümlerin doğal başlangıcına gider.
+  const lenis = new Lenis({ autoRaf: true, lerp: 0.12 });
+  const stopSlides = startSlides(lenis);
+  return () => {
+    stopSlides();
+    lenis.destroy();
+  };
 }

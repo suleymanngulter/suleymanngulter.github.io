@@ -69,7 +69,8 @@ const navIds = [
   { href: "#projeler", key: "projects" as const },
 ];
 
-const sectionIds = navIds.map(({ href }) => href.slice(1));
+// İletişim menüde yok ama izlenir: o bölümdeyken menüde hiçbir link işaretli kalmaz.
+const sectionIds = [...navIds.map(({ href }) => href.slice(1)), "iletisim"];
 
 /** Ekranda hangi bölümün olduğunu izler; menüde o bölümü işaretlemek için. */
 function useActiveSection(ids: string[]) {
@@ -79,6 +80,12 @@ function useActiveSection(ids: string[]) {
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
+    // Slayt modunda bölümler üst üste yapıştığı için hangisinin önde olduğunu slides.ts bildirir.
+    if (document.documentElement.classList.contains("sp-slides")) {
+      const onSection = (event: Event) => setActive((event as CustomEvent<string | null>).detail);
+      window.addEventListener("sp:section", onSection);
+      return () => window.removeEventListener("sp:section", onSection);
+    }
     if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
