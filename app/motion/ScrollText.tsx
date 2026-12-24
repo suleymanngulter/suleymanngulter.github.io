@@ -47,8 +47,9 @@ export function ScrollText({ as = "h2", text, effect, className }: Props) {
           el.style.transform = `translateZ(${(-200 * (1 - t)).toFixed(1)}px) rotateX(${(-90 * (1 - t)).toFixed(1)}deg)`;
         });
       } else {
-        const p = viewportProgress(root, 0.9, 0.3);
-        const tilt = viewportProgress(root, 1, 0.2);
+        // Bölüm slaytı ekranın üstüne oturduğunda paragraf tam aydınlanmış olsun.
+        const p = viewportProgress(root, 0.95, 0.5);
+        const tilt = viewportProgress(root, 1, 0.45);
         const key = p + tilt;
         if (key === last) return;
         last = key;

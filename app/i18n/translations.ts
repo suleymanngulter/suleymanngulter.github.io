@@ -68,7 +68,7 @@ export const translations = {
           school: "Düzce Üniversitesi",
           dateRange: educationDates.duzce,
           program: "Bilgisayar Mühendisliği",
-          gpa: "3.19",
+          gpa: "3.23",
           extra: null as string | null,
         },
         {
@@ -474,7 +474,7 @@ export const translations = {
           school: "Düzce University",
           dateRange: educationDates.duzce,
           program: "Computer Engineering",
-          gpa: "3.19",
+          gpa: "3.23",
           extra: null as string | null,
         },
         {
