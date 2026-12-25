@@ -281,6 +281,16 @@ export const translations = {
           tech: ["PostgreSQL", "Docker", "RPM"],
           url: "https://github.com/ClickHouse/ClickBench/pull/3649",
         },
+        {
+          title: "Apache Doris: 1 milyar satırlık yükleme",
+          repo: "ClickHouse/ClickBench",
+          number: 4454,
+          date: { start: { month: 12, year: 2026 } },
+          description:
+            "Doris'in 1 milyar satırı tek bir INSERT ile yüklerken bellek sınırına takılmasını çözen düzeltme: dosyalar en fazla 16 GiB'lık gruplara bölünüp her grup ayrı bir INSERT ile yükleniyor.",
+          tech: ["Apache Doris", "Bash", "SQL"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/4454",
+        },
       ],
     },
     projects: {
@@ -686,6 +696,16 @@ export const translations = {
             "Updated the pg_deltax PostgreSQL extension to a pinned upstream commit, running it on x86_64 from a prebuilt AlmaLinux 9 RPM container.",
           tech: ["PostgreSQL", "Docker", "RPM"],
           url: "https://github.com/ClickHouse/ClickBench/pull/3649",
+        },
+        {
+          title: "Apache Doris: loading 1 billion rows",
+          repo: "ClickHouse/ClickBench",
+          number: 4454,
+          date: { start: { month: 12, year: 2026 } },
+          description:
+            "A fix for Doris hitting its memory limit when loading 1 billion rows in a single INSERT: the files are split into groups of at most 16 GiB, each loaded with its own INSERT.",
+          tech: ["Apache Doris", "Bash", "SQL"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/4454",
         },
       ],
     },

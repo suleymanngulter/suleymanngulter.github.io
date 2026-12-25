@@ -12,6 +12,7 @@
 - [ClickHouse/ClickBench #3573](https://github.com/ClickHouse/ClickBench/pull/3573): added Apache DataFusion to JSONBench (merged)
 - [ClickHouse/ClickBench #3572](https://github.com/ClickHouse/ClickBench/pull/3572): added Polars to JSONBench (merged)
 - [ClickHouse/ClickBench #3649](https://github.com/ClickHouse/ClickBench/pull/3649): updated the pg_deltax PostgreSQL extension (merged)
+- [ClickHouse/ClickBench #4454](https://github.com/ClickHouse/ClickBench/pull/4454): loads Apache Doris data in groups of at most 16 GiB so 1 billion rows fit its memory limit (merged)
 
 ## Selected projects
 
