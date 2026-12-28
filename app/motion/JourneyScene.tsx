@@ -88,6 +88,12 @@ function shotAt(p: number, portrait: number, pos: THREE.Vector3, look: THREE.Vec
 
 type Progress = RefObject<number>;
 
+// Paralaks yalnızca fareyle: dokunmatikte parmağın değdiği yer "imleç" sayılır ve
+// her dokunuşta kamera o noktaya sıçrar.
+const finePointer = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+// Telefonda daha düşük çözünürlük: GPU kare atlamadan çizebilsin.
+const touchScreen = typeof window !== "undefined" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
 function CameraRig({ progress }: { progress: Progress }) {
   const smooth = useRef(0);
   const look = useMemo(() => new THREE.Vector3(), []);
@@ -97,8 +103,10 @@ function CameraRig({ progress }: { progress: Progress }) {
     const portrait = THREE.MathUtils.clamp((1.1 - state.viewport.aspect) / 0.5, 0, 1);
     shotAt(smooth.current, portrait, state.camera.position, look);
     // Fareyle hafif paralaks.
-    state.camera.position.x += state.pointer.x * 0.3;
-    state.camera.position.y += state.pointer.y * 0.18;
+    if (finePointer) {
+      state.camera.position.x += state.pointer.x * 0.3;
+      state.camera.position.y += state.pointer.y * 0.18;
+    }
     state.camera.lookAt(look);
   });
   return null;
@@ -968,7 +976,7 @@ export default function JourneyScene({
         document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => setReady(true))));
       }}
       frameloop={active ? "always" : "never"}
-      dpr={[1, 1.75]}
+      dpr={touchScreen ? [1, 1.5] : [1, 1.75]}
       camera={{ fov: 35, near: 0.1, far: 40, position: [0, 0.4, 18.5] }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       eventSource={eventSource as RefObject<HTMLElement>}
