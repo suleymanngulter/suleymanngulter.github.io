@@ -12,11 +12,11 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
-  { rel: "icon", href: "/favicon.ico?v=2", sizes: "any" },
-  { rel: "icon", type: "image/png", href: "/favicon-32.png?v=2", sizes: "32x32" },
-  { rel: "icon", type: "image/png", href: "/favicon-48.png?v=2", sizes: "48x48" },
-  { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
+  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=3" },
+  { rel: "icon", href: "/favicon.ico?v=3", sizes: "any" },
+  { rel: "icon", type: "image/png", href: "/favicon-32.png?v=3", sizes: "32x32" },
+  { rel: "icon", type: "image/png", href: "/favicon-48.png?v=3", sizes: "48x48" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=3" },
   // Fontlar kendi sunucumuzdan (public/fonts, OFL): ilk çizimde yedek font → Space Mono kayması olmasın.
   ...["400-latin", "400-latin-ext", "700-latin", "700-latin-ext"].map((name) => ({
     rel: "preload",
