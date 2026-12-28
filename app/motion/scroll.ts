@@ -11,10 +11,15 @@ type Tick = () => void;
 
 const ticks = new Set<Tick>();
 let frame = 0;
+// Kaydırmayı süren (Lenis) her karede efektlerden ÖNCE çalışır: efektler bu karenin
+// scroll konumunu okur, bir önceki karenin değil. Aksi hâlde efektler bir kare geride
+// kalır ve telefonda titreme olarak görünür.
+let driver: ((time: number) => void) | null = null;
 
-function loop() {
+function loop(time: number) {
+  driver?.(time);
   ticks.forEach((tick) => tick());
-  frame = ticks.size ? requestAnimationFrame(loop) : 0;
+  frame = ticks.size || driver ? requestAnimationFrame(loop) : 0;
 }
 
 export function onScrollFrame(tick: Tick): () => void {
@@ -22,6 +27,14 @@ export function onScrollFrame(tick: Tick): () => void {
   if (!frame) frame = requestAnimationFrame(loop);
   return () => {
     ticks.delete(tick);
+  };
+}
+
+function setScrollDriver(fn: (time: number) => void): () => void {
+  driver = fn;
+  if (!frame) frame = requestAnimationFrame(loop);
+  return () => {
+    if (driver === fn) driver = null;
   };
 }
 
@@ -65,16 +78,19 @@ export function viewportProgress(el: Element, from: number, to: number): number 
 
 /**
  * Lenis ile yumuşak kaydırma. Hareketi azaltma tercihi açıksa hiç başlamaz.
- * Dokunmatikte de başlamaz: telefonun kendi kaydırması daha akıcıdır, ve slayt
- * efekti bölümleri ana iş parçacığından kaydırdığı için orada titriyordu.
+ * Dokunmatikte de Lenis kaydırır (syncTouch): telefonun kendi kaydırması ayrı bir
+ * iş parçacığında aktığı için slayt efekti ona bir kare geriden yetişiyor ve
+ * bölümler titriyordu. Kaydırma ve efektler artık aynı karede hesaplanıyor.
  */
 export function startSmoothScroll(): () => void {
-  if (prefersReducedMotion() || isTouchDevice()) return () => {};
+  if (prefersReducedMotion()) return () => {};
   // Çapa bağlantılarını slayt modülü yönetir: yapışan bölümlerin doğal başlangıcına gider.
-  const lenis = new Lenis({ autoRaf: true, lerp: 0.12 });
+  const lenis = new Lenis({ autoRaf: false, lerp: 0.12, syncTouch: isTouchDevice() });
+  const stopDriver = setScrollDriver((time) => lenis.raf(time));
   const stopSlides = startSlides(lenis);
   return () => {
     stopSlides();
+    stopDriver();
     lenis.destroy();
   };
 }
