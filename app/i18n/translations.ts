@@ -291,6 +291,16 @@ export const translations = {
           tech: ["Apache Doris", "Bash", "SQL"],
           url: "https://github.com/ClickHouse/ClickBench/pull/4454",
         },
+        {
+          title: "VeloDB: 100 GiB üstü dosyayı parça parça yükleme",
+          repo: "ClickHouse/ClickBench",
+          number: 4453,
+          date: { start: { month: 12, year: 2026 } },
+          description:
+            "VeloDB'nin 100 GiB'lık stream load sınırını aşan dosyayı sessizce reddetmesine karşı düzeltme: dosya satır sonlarından 25 GiB'lık parçalara bölünüp ayrı ayrı yükleniyor ve her yüklemenin cevabı kontrol ediliyor.",
+          tech: ["VeloDB", "Apache Doris", "Bash"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/4453",
+        },
       ],
     },
     projects: {
@@ -706,6 +716,16 @@ export const translations = {
             "A fix for Doris hitting its memory limit when loading 1 billion rows in a single INSERT: the files are split into groups of at most 16 GiB, each loaded with its own INSERT.",
           tech: ["Apache Doris", "Bash", "SQL"],
           url: "https://github.com/ClickHouse/ClickBench/pull/4454",
+        },
+        {
+          title: "VeloDB: loading a file over 100 GiB in pieces",
+          repo: "ClickHouse/ClickBench",
+          number: 4453,
+          date: { start: { month: 12, year: 2026 } },
+          description:
+            "A fix for VeloDB silently refusing a file over its 100 GiB stream load limit: the file is cut at line ends into 25 GiB pieces, each loaded on its own, and every load's answer is checked.",
+          tech: ["VeloDB", "Apache Doris", "Bash"],
+          url: "https://github.com/ClickHouse/ClickBench/pull/4453",
         },
       ],
     },
