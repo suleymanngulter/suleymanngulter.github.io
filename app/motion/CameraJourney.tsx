@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { clamp01, onScrollFrame } from "./scroll";
+import { clamp01, onScrollFrame, viewportHeight } from "./scroll";
 
 const loadScene = () => import("./JourneyScene");
 
@@ -58,7 +58,7 @@ export function CameraJourney({
 
     const stop = onScrollFrame(() => {
       const rect = el.getBoundingClientRect();
-      const p = clamp01(-rect.top / (rect.height - window.innerHeight));
+      const p = clamp01(-rect.top / (rect.height - viewportHeight()));
       progress.current = p;
       layers.current.forEach((layer, i) => {
         if (!layer) return;
